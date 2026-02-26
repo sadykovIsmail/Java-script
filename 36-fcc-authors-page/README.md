@@ -1,70 +1,95 @@
 # FCC Authors Page
 
-A responsive web page showcasing FreeCodeCamp authors, their profiles, and contributions. Ideal for learning API fetching, layout design, and interactive UI components.
+## Overview
+
+A web page that fetches freeCodeCamp forum author data from a remote API and displays the results as paginated author cards. Authors are loaded 8 at a time with a "Load More" button to fetch the next batch.
+
+Live demo: [https://sadykovismail.github.io/Java-script/36-fcc-authors-page/](https://sadykovismail.github.io/Java-script/36-fcc-authors-page/)
 
 ## Features
 
-- **Author Cards**: Displays each author’s avatar, name, username, and profile link  
-- **API Integration**: Fetches author data dynamically from FreeCodeCamp’s API (or JSON file)  
-- **Search & Filter**: Live search by author name or username  
-- **Responsive Grid**: Automatically adjusts card layout for mobile, tablet, and desktop  
-- **Loading State**: Shows a spinner while data is being fetched  
-- **Error Handling**: Displays a friendly message if the data request fails  
+- Fetches author data from the freeCodeCamp authors API on page load
+- Displays authors as cards showing name, username, and avatar
+- Loads 8 authors per page; "Load More" button fetches the next batch
+- Button is disabled and hidden when all authors have been loaded
+- Long names or usernames are truncated with an ellipsis
 
-## Demo
+## Concepts Practiced
 
-Open `index.html` in your browser or view the live demo:  
-<https://sadykovismail.github.io/Java-script/36-fcc-authors-page/>
-
-![Screenshot of the FCC Authors Page](./screenshot.png)
-
-## Installation
-
-_No build tools or external dependencies required!_
-
-1. Clone this repository:  
-   ```bash
-   git clone https://github.com/sadykovIsmail/Java-script/tree/main/36-fcc-authors-page
-Open index.html in any modern web browser.
-
- ## Usage
-- On load, the page fetches author data and displays cards in - a grid.
-
-- Use the Search input at the top to filter authors by name or username.
-
-- Click an author’s card or “View Profile” button to open - their FreeCodeCamp profile in a new tab.
- 
-- If data fails to load, an error message will appear—refresh to retry.
+- Fetch API with `Promise.then()` and `.catch()` for error handling
+- Pagination using `startingIndex` and `endingIndex` variables
+- DOM `innerHTML` for generating card HTML from API data
+- Button state management: `disabled` attribute and cursor style
+- `String.slice()` for text truncation
+- Asynchronous data flow: fetch, then render
 
 ## Tech Stack
-- HTML5 for markup
 
-- CSS3 (Flexbox & Grid) for styling and responsive layout
+- JavaScript
+- HTML
+- CSS
 
-- Vanilla JavaScript (ES6+) for API fetching, search/filter logic, and DOM manipulation
+## Project Structure
 
-Fetch API for network requests
+```
+36-fcc-authors-page/
+├── index.html
+├── script.js
+├── styles.css
+└── README.md
+```
 
-## File Structure
+## Example Code
 
-fcc-authors-page/
-├── index.html            # Main HTML page
-├── css/
-│   └── styles.css        # Page styles
-├── js/
-│   └── script.js            # Fetch & filter logic
-└── README.md             # Project documentation
+```js
+let startingIndex = 0;
+let endingIndex = 8;
+let authorData = [];
 
-## Contributing
-1) Fork the repo
+fetch("https://cdn.freecodecamp.org/curriculum/news-author-page/authors.json")
+  .then((res) => res.json())
+  .then((data) => {
+    authorData = data;
+    displayAuthors(authorData.slice(startingIndex, endingIndex));
+  });
 
-2) Create a new branch:
-git checkout -b feature/<your-branch-name>
+function loadMoreAuthors() {
+  startingIndex += 8;
+  endingIndex += 8;
+  displayAuthors(authorData.slice(startingIndex, endingIndex));
+  if (endingIndex >= authorData.length) {
+    loadMoreBtn.disabled = true;
+  }
+}
+```
 
-3) Commit your changes:
-git commit -m "Add awesome feature"
+## How It Works
 
-4) Push to the branch:
-git push -u origin feature/<your-branch-name>
+On page load, the full author list is fetched and stored. The first 8 are sliced and rendered. Each time "Load More" is clicked, both indices advance by 8 and the next slice is rendered into the DOM. When `endingIndex` reaches or exceeds the total author count, the button is disabled.
 
-5) Open a Pull Request
+## Diagram
+
+```mermaid
+flowchart TD
+    A[Page loads] --> B[Fetch authors JSON from API]
+    B --> C[Store full author array]
+    C --> D[displayAuthors: render slice 0 to 8]
+    D --> E[User clicks Load More]
+    E --> F[Advance startingIndex and endingIndex by 8]
+    F --> G[displayAuthors: render next slice]
+    G --> H{endingIndex >= total count?}
+    H -- Yes --> I[Disable Load More button]
+    H -- No --> E
+```
+
+## Screenshots
+
+![Screenshot](./screenshot.png)
+
+## Run Locally
+
+```bash
+git clone https://github.com/sadykovIsmail/Java-script.git
+cd Java-script/36-fcc-authors-page
+open index.html
+```

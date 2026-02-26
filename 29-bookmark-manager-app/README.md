@@ -1,73 +1,94 @@
 # Bookmark Manager App
 
-A web application to save, organize, and manage your favorite links. Quickly add, categorize, and search through bookmarks—all in your browser.
+## Overview
+
+A web app for saving and organising bookmarks by category. Bookmarks are stored in `localStorage` and persist across page refreshes. The user can add bookmarks with a URL, title, and category, then filter the displayed list by category.
+
+Live demo: [https://sadykovismail.github.io/Java-script/29-bookmark-manager-app/](https://sadykovismail.github.io/Java-script/29-bookmark-manager-app/)
 
 ## Features
 
-- **Add Bookmark**: Enter a URL, title, and optional tags to save a new bookmark  
-- **List View**: Displays all saved bookmarks with title, URL, and tags  
-- **Search & Filter**: Real-time search by title or tags; filter by tag  
-- **Edit & Delete**: Update bookmark details or remove entries at any time  
-- **Open in New Tab**: Click a bookmark to open the link in a new browser tab  
-- **Persistent Storage**: Bookmarks stored in `localStorage` so they persist on refresh  
-- **Responsive Design**: Works seamlessly on desktop and mobile  
+- Add bookmarks with URL, title, and category
+- Filter bookmarks by category
+- Bookmarks persisted in `localStorage` as a JSON array
+- Toggle form visibility with a show/hide button
+- Error handling for corrupt or missing stored data
 
-## Demo
+## Concepts Practiced
 
-Open `index.html` in your browser or view the live demo:  
-<https://sadykovismail.github.io/Java-script/29-bookmark-manager-app/>
-
-![Screenshot of the Bookmark Manager App](./screenshot.png)
-
-## Installation
-
-_No build tools or external dependencies required!_
-
-1. Clone this repository:  
-   ```bash
-   git clone https://github.com/sadykovIsmail/Java-script/tree/main/29-bookmark-manager-app
-Open index.html in any modern web browser.
-
-## Usage
-- Fill out the Add Bookmark form with the URL, Title, and Tags (comma-separated).
-
-- Click Add to save the bookmark.
-
-- Use the Search input to filter bookmarks by title or tags.
-
-- Click the ✏️ icon next to a bookmark to edit its details, then save.
-
-- Click the 🗑️ icon to delete a bookmark.
-
-- Click any bookmark title to open it in a new tab.
+- `localStorage` with `JSON.parse` and `JSON.stringify`
+- `Array.filter()` for category-based filtering
+- `classList.toggle` for showing and hiding the form
+- `try/catch` to handle invalid JSON in storage
+- Form input validation before saving
+- DOM rendering from a filtered data array
 
 ## Tech Stack
-HTML5 for structure
 
-CSS3 for styling and responsive layout
+- JavaScript
+- HTML
+- CSS
 
-Vanilla JavaScript (ES6+) for application logic and localStorage integration
+## Project Structure
 
-## File Structure
+```
+29-bookmark-manager-app/
+├── index.html
+├── script.js
+├── styles.css
+└── README.md
+```
 
-bookmark-manager-app/
-├── index.html             # Main HTML page
-├── css/
-│   └── styles.css         # App styles
-├── js/
-│   └── script.js             # Core logic: add/edit/delete/search/filter
-└── README.md              # Project documentation
+## Example Code
 
-## Contributing
-1) Fork the repo
+```js
+function getBookmarks() {
+  try {
+    const stored = localStorage.getItem("bookmarks");
+    const parsed = JSON.parse(stored);
+    return Array.isArray(parsed) ? parsed : [];
+  } catch {
+    return [];
+  }
+}
 
-2) Create a new branch:
-git checkout -b feature/<your-branch-name>
+function displayBookmarks(category) {
+  const bookmarks = getBookmarks();
+  const filtered =
+    category === "all"
+      ? bookmarks
+      : bookmarks.filter((b) => b.category === category);
+  renderList(filtered);
+}
+```
 
-3) Commit your changes:
-git commit -m "Add awesome feature"
+## How It Works
 
-4) Push to the branch:
-git push -u origin feature/<your-branch-name>
+`getBookmarks` retrieves and parses the stored JSON, falling back to an empty array on parse errors or missing data. When a bookmark is added, it is pushed to the array and the entire array is re-serialised and saved. Filtering passes the current category to `displayBookmarks`, which filters the array and re-renders the list.
 
-5) Open a Pull Request
+## Diagram
+
+```mermaid
+flowchart TD
+    A[Page loads] --> B[getBookmarks: parse from localStorage]
+    B --> C[Render all bookmarks]
+    C --> D[User adds a bookmark]
+    D --> E[Push new bookmark to array]
+    E --> F[JSON.stringify and save to localStorage]
+    F --> C
+    C --> G[User selects a category]
+    G --> H[Filter bookmarks by category]
+    H --> C
+```
+
+## Screenshots
+
+![Screenshot](./screenshot.png)
+
+## Run Locally
+
+```bash
+git clone https://github.com/sadykovIsmail/Java-script.git
+cd Java-script/29-bookmark-manager-app
+open index.html
+```

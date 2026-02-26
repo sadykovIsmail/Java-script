@@ -1,57 +1,86 @@
-# Real Time Counter
+# Real-Time Counter
 
-A single-file web app that displays a live, automatically incrementing counter in your browser. All HTML, CSS, and JavaScript are contained in one `index.html`.
+## Overview
+
+A simple single-file web app featuring a textarea with a live character counter. As the user types, the counter updates in real time to show how many of the 50 allowed characters have been used. The textarea is prevented from accepting more than 50 characters, and the counter changes colour when the limit is reached.
+
+Live demo: [https://sadykovismail.github.io/Java-script/21-real-time-counter/](https://sadykovismail.github.io/Java-script/21-real-time-counter/)
 
 ## Features
 
-- **Live Counting**: Counter value increments by 1 every second  
-- **Reset Button**: Click **Reset** to set the counter back to 0  
-- **Single File**: Everything (markup, styles, and script) lives in `index.html` for easy portability  
+- Live character count displayed below the textarea
+- Counter updates on every keystroke via the `input` event
+- Input is capped at 50 characters using `slice`
+- Counter text changes colour when the character limit is reached
+- All markup, styles, and logic in a single `index.html`
 
-## Demo
+## Concepts Practiced
 
-Open `index.html` in your browser or view the live demo:  
-<https://sadykovismail.github.io/Java-script/21-real-time-counter/>
-
-![Screenshot of the Real Time Counter](./screenshot.png)
-
-## Installation
-
-_No build or external dependencies required!_
-
-1. Clone this repository:  
-   ```bash
-   git clone https://github.com/sadykovIsmail/Java-script/tree/main/21-real-time-counter
-Open index.html in any modern web browser.
-
-## Usage
-- On load, the counter starts at 0 and increments every second.
-
-- Click the Reset button at any time to set the counter back to 0.
-
-- To restart counting from zero on page reload, simply refresh the page.
+- `input` event listener for real-time feedback
+- `classList.add` and `classList.remove` for conditional styling
+- String `slice` to enforce a maximum length on the input value
+- Reading `element.value.length` to track character count
+- Conditional logic based on character count state
 
 ## Tech Stack
-- HTML5 for structure
 
-- CSS3 (inline) for basic styling
+- JavaScript
+- HTML
 
-- Vanilla JavaScript (inline in index.html) using setInterval for real-time updates
+## Project Structure
 
-## File Structure
+```
+21-real-time-counter/
+└── index.html
+```
 
-real-time-counter/
-└── index.html    # All markup, styling, and script in one file
-## Contributing
-1) Fork the repo
+## Example Code
 
-2) Create a new branch:
-git checkout -b feature/<your-branch-name>
+```js
+const textarea = document.getElementById("text-input");
+const counter = document.getElementById("counter");
+const maxLength = 50;
 
-3) Commit your changes:
-git commit -m "Add awesome feature"
+textarea.addEventListener("input", () => {
+  if (textarea.value.length > maxLength) {
+    textarea.value = textarea.value.slice(0, maxLength);
+  }
+  counter.textContent = `${textarea.value.length} / ${maxLength}`;
+  if (textarea.value.length === maxLength) {
+    counter.classList.add("at-limit");
+  } else {
+    counter.classList.remove("at-limit");
+  }
+});
+```
 
-4) Push to the branch:
-git push -u origin feature/<your-branch-name>
+## How It Works
 
-5) Open a Pull Request
+Every time the user types, the `input` event fires. If the current value exceeds the limit, it is sliced back to 50 characters. The counter display is updated with the current length, and the `at-limit` CSS class is toggled based on whether the limit has been reached.
+
+## Diagram
+
+```mermaid
+flowchart TD
+    A[User types in textarea] --> B[input event fires]
+    B --> C{Length greater than 50?}
+    C -- Yes --> D[Slice value to 50 characters]
+    C -- No --> E[Keep current value]
+    D --> F[Update counter display]
+    E --> F
+    F --> G{Length equals 50?}
+    G -- Yes --> H[Add at-limit class to counter]
+    G -- No --> I[Remove at-limit class from counter]
+```
+
+## Screenshots
+
+![Screenshot](./screenshot.png)
+
+## Run Locally
+
+```bash
+git clone https://github.com/sadykovIsmail/Java-script.git
+cd Java-script/21-real-time-counter
+open index.html
+```

@@ -1,74 +1,92 @@
 # Regex Sandbox
 
-An interactive web app to test and debug regular expressions. Enter a pattern and test string, adjust flags, and see matches highlighted in real time.
+## Overview
+
+An interactive tool for testing regular expressions directly in the browser. The user enters a pattern and test text, optionally sets flags via checkboxes, and all matches are highlighted in the text with coloured spans. A list of matches is also displayed below.
+
+Live demo: [https://sadykovismail.github.io/Java-script/23-regex-sandbox/](https://sadykovismail.github.io/Java-script/23-regex-sandbox/)
 
 ## Features
 
-- **Regex Input**: Enter any JavaScript-style regex pattern (without the enclosing slashes)  
-- **Flags Selector**: Toggle `g`, `i`, `m`, `u`, `s`, and `y` flags  
-- **Test String**: Paste or type your input text to test against the pattern  
-- **Live Highlighting**: Matches are highlighted as you type or change flags  
-- **Match List**: Displays an array of all matches and capture groups  
-- **Error Feedback**: Shows syntax errors for invalid patterns  
-- **Clear & Reset**: Buttons to clear pattern, flags, and test string  
-- **Responsive Design**: Works well on desktop and mobile  
+- Enter any JavaScript regex pattern without enclosing slashes
+- Toggle case-insensitive (`i`) and global (`g`) flags with checkboxes
+- Matches highlighted inline within the test text using `<span>` elements
+- All matches listed below the text area
+- Invalid patterns handled gracefully without crashing
 
-## Demo
+## Concepts Practiced
 
-Open `index.html` in your browser or view the live demo:  
-<https://sadykovismail.github.io/Java-script/23-regex-sandbox/>
-
-![Screenshot of the Regex Sandbox app](./screenshot.png)
-
-## Installation
-
-_No build tools or external dependencies required!_
-
-1. Clone this repository:  
-   ```bash
-   git clone https://github.com/sadykovIsmail/Java-script/tree/main/23-regex-sandbox
-Open index.html in any modern web browser.
-
-## Usage
-- In the Pattern field, type your regex (e.g. \b\w+\b).
-
-- Check or uncheck the Flags you want (e.g. g for global).
-
-- In the Test String area, enter the text you want to search.
-
-- Matches will be highlighted instantly in the test text.
-
-- Scroll down to see a list of all matches and any capture groups.
-
-- Click Clear Pattern or Clear Text to reset fields.
+- `RegExp` constructor for building regex objects from a string and flags at runtime
+- `String.replace` with a callback function to wrap matches in highlight spans
+- `String.match` for collecting all matching substrings
+- Dynamic flag string construction based on checkbox state
+- `try/catch` to handle invalid regex patterns without breaking the UI
+- DOM manipulation for rendering highlighted text and match lists
 
 ## Tech Stack
-HTML5 for structure
 
-CSS3 for styling and responsive layout
+- JavaScript
+- HTML
+- CSS
 
-Vanilla JavaScript (ES6+) for regex evaluation, highlighting, and DOM updates
+## Project Structure
 
-## File Structure
+```
+23-regex-sandbox/
+├── index.html
+├── script.js
+├── styles.css
+└── README.md
+```
 
-regex-sandbox/
-├── index.html           # Main HTML page
-├── css/
-│   └── styles.css       # App styles
-├── js/
-│   └── script.js           # Regex logic and UI handlers
-└── README.md            # Project documentation
+## Example Code
 
-## Contributing
-1) Fork the repo
+```js
+function getFlags() {
+  let flags = "";
+  if (globalCheckbox.checked) flags += "g";
+  if (caseCheckbox.checked) flags += "i";
+  return flags;
+}
 
-2) Create a new branch:
-git checkout -b feature/<your-branch-name>
+function highlightMatches() {
+  try {
+    const regex = new RegExp(patternInput.value, getFlags());
+    textOutput.innerHTML = testInput.value.replace(
+      regex,
+      (match) => `<span class="highlight">${match}</span>`
+    );
+  } catch (e) {
+    textOutput.textContent = "Invalid regex pattern";
+  }
+}
+```
 
-3) Commit your changes:
-git commit -m "Add awesome feature"
+## How It Works
 
-4) Push to the branch:
-git push -u origin feature/<your-branch-name>
+The pattern string and flag string are combined into a `RegExp` object at runtime. `String.replace` with a callback wraps each match in a highlight `<span>`. The `try/catch` block prevents a bad pattern from throwing an uncaught error. If no flags are set, only the first match is highlighted; with the global flag, all matches are highlighted.
 
-5) Open a Pull Request
+## Diagram
+
+```mermaid
+flowchart TD
+    A[User types pattern or test text] --> B[Build flags string from checkboxes]
+    B --> C[Construct RegExp from pattern and flags]
+    C --> D{Valid regex?}
+    D -- No --> E[Display invalid pattern message]
+    D -- Yes --> F[Replace matches with highlighted spans]
+    F --> G[Display highlighted text in output]
+    F --> H[List all matches below output]
+```
+
+## Screenshots
+
+![Screenshot](./screenshot.png)
+
+## Run Locally
+
+```bash
+git clone https://github.com/sadykovIsmail/Java-script.git
+cd Java-script/23-regex-sandbox
+open index.html
+```

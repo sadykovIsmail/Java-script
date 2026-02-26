@@ -1,67 +1,80 @@
 # Decimal to Binary Converter
 
-A simple web app to convert decimal numbers into their binary equivalents. Enter any non-negative integer and see the real-time binary output.
+## Overview
+
+A web app that converts a decimal integer to its binary representation. For the special input of `5`, the app plays an animated call stack visualisation to illustrate how recursion works step by step. For all other inputs, the binary result is displayed immediately.
+
+Live demo: [https://sadykovismail.github.io/Java-script/12-decimal-to-binary-converter/](https://sadykovismail.github.io/Java-script/12-decimal-to-binary-converter/)
 
 ## Features
 
-- **Decimal Input**: Type any non-negative integer  
-- **Instant Conversion**: Click **Convert** (or press Enter) to get the binary result  
-- **Input Validation**: Alerts you if the input is empty or not a valid non-negative integer  
-- **Clear & Reset**: One-click button to clear both input and output  
-- **Responsive Design**: Works on desktop and mobile browsers  
+- Converts any non-negative integer to binary
+- Input of `5` triggers an animated call stack breakdown showing each recursive step
+- Input validation rejects empty or non-integer values
+- Result displayed below the input field
 
-## Demo
+## Concepts Practiced
 
-Open `index.html` in your browser or view the live demo:  
-<https://sadykovismail.github.io/Java-script/12-decimal-to-binary-converter/>
-
-![Screenshot of the Decimal to Binary Converter app](./screenshot.png)
-
-## Installation
-
-_No build tools or external dependencies required!_
-
-1. Clone this repository:  
-   ```bash
-   git clone https://github.com/sadykovIsmail/Java-script/tree/main/12-decimal-to-binary-converter
-Open index.html in any modern web browser.
-
-## Usage
-1) In the Decimal Number field, type a non-negative integer (e.g. 42).
-
-2) Click the Convert button (or press Enter).
-
-3) View the Binary Result below the input.
-
-4) Click Clear to reset the input and output fields.
+- Recursion: base case and recursive case for binary conversion
+- `setTimeout` for timed animation sequencing
+- DOM manipulation: creating and inserting elements dynamically
+- Input validation using `Number.isInteger`
+- Event listeners on button click and Enter keypress
 
 ## Tech Stack
-- HTML5 for markup
 
-- CSS3 for styling and responsive layout
+- JavaScript
+- HTML
+- CSS
 
-- Vanilla JavaScript (ES6+) for conversion logic and DOM updates
+## Project Structure
 
-## File Structure
+```
+12-decimal-to-binary-converter/
+├── index.html
+├── script.js
+├── styles.css
+└── README.md
+```
 
-decimal-to-binary-converter/
-├── index.html           # Main HTML page
-├── css/
-│   └── styles.css       # App styles
-├── js/
-│   └── script.js           # Conversion logic and UI handlers
-└── README.md            # Project documentation
+## Example Code
 
-## Contributing
-1) Fork the repo
+```js
+function decimalToBinary(input) {
+  if (input === 0 || input === 1) {
+    return String(input);
+  }
+  return decimalToBinary(Math.floor(input / 2)) + (input % 2);
+}
+```
 
-2) Create a new branch:
-git checkout -b feature/<your-branch-name>
+## How It Works
 
-3) Commit your changes:
-git commit -m "Add awesome feature"
+The core function divides the number by 2 on each recursive call, collecting the remainder at each step. When the input reaches 0 or 1, the base case returns that value as a string. As the call stack unwinds, the remainders are concatenated from most significant to least significant bit.
 
-4) Push to the branch:
-git push -u origin feature/<your-branch-name>
+For input `5`, the animated version uses `setTimeout` to visually display each call frame and its resolution before the final result appears.
 
-5) Open a Pull Request
+## Diagram
+
+```mermaid
+flowchart TD
+    A[User enters number and clicks Convert] --> B{Input is 0 or 1?}
+    B -- Yes --> C[Return input as string - base case]
+    B -- No --> D[Recurse: decimalToBinary of input divided by 2]
+    D --> E[Append input modulo 2 to result]
+    E --> B
+    C --> F[Concatenate results as call stack unwinds]
+    F --> G[Display binary string]
+```
+
+## Screenshots
+
+![Screenshot](./screenshot.png)
+
+## Run Locally
+
+```bash
+git clone https://github.com/sadykovIsmail/Java-script.git
+cd Java-script/12-decimal-to-binary-converter
+open index.html
+```

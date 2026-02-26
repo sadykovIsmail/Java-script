@@ -1,70 +1,81 @@
 # Spam Filter
 
-A lightweight web app to detect whether a given message is spam or not. Simply paste your text and let the built-in algorithm classify it instantly.
+## Overview
+
+A web app that tests a message against a set of regex patterns to determine whether it is spam. The patterns match common spam indicators including offers of free money, stock alerts, and certain obfuscated phrasing. The result is displayed immediately after clicking the check button.
+
+Live demo: [https://sadykovismail.github.io/Java-script/13-spam-filter/](https://sadykovismail.github.io/Java-script/13-spam-filter/)
 
 ## Features
 
-- **Message Input**: Paste any text or email content into the input area  
-- **Spam Classification**: Click **Analyze** to see “Spam” or “Not Spam” based on keyword frequency  
-- **Spam Score**: View a numeric score representing the likelihood of spam  
-- **Keyword Highlighting**: Highlights common spam words in the input text  
-- **Clear & Reset**: One-click button to clear input and results  
-- **Responsive Layout**: Works on mobile and desktop screens  
+- Accepts any text message as input
+- Tests the message against multiple regex patterns
+- Displays "Oh no! This looks like spam!" or "This does not seem to contain any spam" as the result
+- Case-insensitive matching via the `i` flag
 
-## Demo
+## Concepts Practiced
 
-Open `index.html` in your browser or view the live demo:  
-<https://sadykovismail.github.io/Java-script/13-spam-filter/>
-
-![Screenshot of the Spam Filter app](./screenshot.png)
-
-## Installation
-
-_No build tools or external dependencies required!_
-
-1. Clone this repository:
-   ```bash
-   git clone https://github.com/sadykovIsmail/Java-script/tree/main/13-spam-filter
-Open index.html in any modern web browser.
-
-## Usage
-1) Paste your message into the Message textarea.
-
-2) Click the Analyze button (or press Enter).
-
-3) View the classification result and spam score below.
-
-4) See common spam keywords highlighted in your text.
-
-5) Click Clear to reset the form and results.
+- Regular expressions with case-insensitive flags
+- Regex character classes for obfuscated text matching (e.g. `[e3]`, `[o0]`)
+- `Array.some()` to test if any pattern in a deny list matches the input
+- Event listeners on a button click
+- DOM manipulation to update a result paragraph
 
 ## Tech Stack
-- HTML5 for markup
 
-- CSS3 for styling and responsive design
+- JavaScript
+- HTML
+- CSS
 
-- Vanilla JavaScript (ES6+) for classification logic and DOM updates
+## Project Structure
 
-## File Structure
+```
+13-spam-filter/
+├── index.html
+├── script.js
+├── styles.css
+└── README.md
+```
 
-spam-filter/
-├── index.html           # Main HTML page
-├── css/
-│   └── styles.css       # App styles
-├── js/
-│   └── script.js           # Spam detection logic
-└── README.md            # Project documentation
+## Example Code
 
-## Contributing
-1) Fork the repo
+```js
+const denyList = [
+  /free money/i,
+  /c[a4]sh pr[i1]ze/i,
+  /str[o0]ng buy/i,
+  /please help/i,
+  /d[e3]ar fr[i1][e3]nd/i,
+];
 
-2) Create a new branch:
-git checkout -b feature/<your-branch-name>
+function isSpam(msg) {
+  return denyList.some((pattern) => pattern.test(msg));
+}
+```
 
-3) Commit your changes:
-git commit -m "Add awesome feature"
+## How It Works
 
-4) Push to the branch:
-git push -u origin feature/<your-branch-name>
+A deny list array contains compiled regex patterns for known spam phrases, some with character class substitutions to catch obfuscated variants. The `isSpam` function uses `Array.some()` to return `true` as soon as any pattern matches the message, avoiding redundant checks once a match is found.
 
-5) Open a Pull Request
+## Diagram
+
+```mermaid
+flowchart TD
+    A[User enters message and clicks Check] --> B[Call isSpam with message]
+    B --> C[Iterate over denyList patterns]
+    C --> D{Any pattern matches?}
+    D -- Yes --> E[Display: This looks like spam]
+    D -- No --> F[Display: Does not contain spam]
+```
+
+## Screenshots
+
+![Screenshot](./screenshot.png)
+
+## Run Locally
+
+```bash
+git clone https://github.com/sadykovIsmail/Java-script.git
+cd Java-script/13-spam-filter
+open index.html
+```

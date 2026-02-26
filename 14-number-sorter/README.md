@@ -1,67 +1,94 @@
 # Number Sorter
 
-A web app to quickly sort a list of numbers. Enter your numbers and instantly see them ordered ascending or descending.
+## Overview
+
+A web app that demonstrates three classic sorting algorithms: bubble sort, selection sort, and insertion sort. The user selects an algorithm from a dropdown, and the app sorts a set of values displayed in the UI, updating the output in place.
+
+Live demo: [https://sadykovismail.github.io/Java-script/14-number-sorter/](https://sadykovismail.github.io/Java-script/14-number-sorter/)
 
 ## Features
 
-- **Number Input**: Enter a comma- or space-separated list of numbers  
-- **Sort Ascending**: Click **Sort Ascending** to order from smallest to largest  
-- **Sort Descending**: Click **Sort Descending** to order from largest to smallest  
-- **Input Validation**: Ignores non-numeric entries and alerts on empty input  
-- **Clear & Reset**: One-click button to clear both input and output  
-- **Responsive Design**: Works on both desktop and mobile  
+- Choose from bubble sort, selection sort, or insertion sort
+- Applies the selected algorithm to a fixed set of values rendered in the DOM
+- Updates the UI with the sorted result after each run
+- No external libraries required
 
-## Demo
+## Concepts Practiced
 
-Open `index.html` in your browser or view the live demo:  
-<https://sadykovismail.github.io/Java-script/14-number-sorter/>
-
-![Screenshot of the Number Sorter app](./screenshot.png)
-
-## Installation
-
-_No build tools or external dependencies required!_
-
-1. Clone this repository:  
-   ```bash
-   git clone https://github.com/sadykovIsmail/Java-script/tree/main/14-number-sorter
-Open index.html in any modern web browser.
-
-## Usage
-1) Enter your list of numbers in the Number List field (e.g. 5, 2, 9, 1, 7).
-
-2) Click Sort Ascending or Sort Descending.
-
-3) View the sorted result in the Output area.
-
-4) Click Clear to reset the fields.
+- Bubble sort: nested loops comparing adjacent elements and swapping
+- Selection sort: finding the minimum element and moving it to the front
+- Insertion sort: building a sorted portion one element at a time
+- DOM manipulation: reading values from elements and writing sorted values back
+- Array destructuring for clean swap syntax
 
 ## Tech Stack
-- HTML5 for structure
 
-- CSS3 for styling and responsive layout
+- JavaScript
+- HTML
+- CSS
 
-- Vanilla JavaScript (ES6+) for parsing, sorting logic, and DOM updates
+## Project Structure
 
-## File Structure
-number-sorter/
-├── index.html           # Main HTML page
-├── css/
-│   └── styles.css       # App styles
-├── js/
-│   └── script.js           # Sorting logic and UI handlers
-└── README.md            # Project documentation
+```
+14-number-sorter/
+├── index.html
+├── script.js
+├── styles.css
+└── README.md
+```
 
-## Contributing
-1) Fork the repo
+## Example Code
 
-2) Create a new branch:
-git checkout -b feature/<your-branch-name>
+```js
+function bubbleSort(array) {
+  for (let i = 0; i < array.length; i++) {
+    for (let j = 0; j < array.length - 1 - i; j++) {
+      if (array[j] > array[j + 1]) {
+        [array[j], array[j + 1]] = [array[j + 1], array[j]];
+      }
+    }
+  }
+  return array;
+}
 
-3) Commit your changes:
-git commit -m "Add awesome feature"
+function selectionSort(array) {
+  for (let i = 0; i < array.length; i++) {
+    let minIndex = i;
+    for (let j = i + 1; j < array.length; j++) {
+      if (array[j] < array[minIndex]) minIndex = j;
+    }
+    [array[i], array[minIndex]] = [array[minIndex], array[i]];
+  }
+  return array;
+}
+```
 
-4) Push to the branch:
-git push -u origin feature/<your-branch-name>
+## How It Works
 
-5) Open a Pull Request
+Each algorithm receives a copy of the value array and returns it sorted. The `updateUI` function reads the sorted values back and sets the text content of each displayed element. All three algorithms are O(n²) in the worst case, which makes this a useful comparison of different approaches to the same complexity class.
+
+## Diagram
+
+```mermaid
+flowchart TD
+    A[User selects algorithm and clicks Sort] --> B[Read values from DOM elements]
+    B --> C{Algorithm selected?}
+    C -- Bubble Sort --> D[Compare adjacent pairs, swap if out of order]
+    C -- Selection Sort --> E[Find minimum, swap to front of unsorted portion]
+    C -- Insertion Sort --> F[Insert each element into correct position in sorted portion]
+    D --> G[updateUI: write sorted values back to DOM]
+    E --> G
+    F --> G
+```
+
+## Screenshots
+
+![Screenshot](./screenshot.png)
+
+## Run Locally
+
+```bash
+git clone https://github.com/sadykovIsmail/Java-script.git
+cd Java-script/14-number-sorter
+open index.html
+```

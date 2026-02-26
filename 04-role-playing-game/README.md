@@ -1,74 +1,95 @@
 # Role Playing Game
 
-A simple JavaScript-based role-playing game (RPG) engine designed to practice object-oriented programming, basic game logic, and event handling.
+## Overview
+
+A browser-based RPG where the player navigates locations, fights monsters, collects gold, and attempts to defeat a dragon. The game tracks experience points, health, gold, and inventory. Choices are presented through three dynamically reassigned action buttons. A hidden easter egg mini-game is accessible from the win screen.
+
+Live demo: [https://sadykovismail.github.io/Java-script/04-role-playing-game/](https://sadykovismail.github.io/Java-script/04-role-playing-game/)
 
 ## Features
 
-- Turn-based combat system
-- Player and enemy stats (health, attack, defense)
-- Battle loop with random damage and outcomes
-- Clean, modular code for easy extension
+- Multiple navigable locations: town square, store, cave, and fight arena
+- Three monsters with escalating difficulty: slime, fanged beast, and dragon
+- Four weapons with increasing power: stick, dagger, claw hammer, and sword
+- Gold-based store where the player can buy health or upgrade weapons
+- Combat system with random damage, dodge mechanics, and weapon breakage chance
+- Win and lose states with a replay option
+- Hidden easter egg number-guessing game on the win screen
 
-## Demo
+## Concepts Practiced
 
-Open `index.html` in your browser or visit the live demo:  
-<https://sadykovismail.github.io/Java-script/04-role-playing-game/>
-
-![Screenshot of the Calorie Counter app](./screenshot.png)
-
-
-
-## What I Learned
-
-- Using constructors or classes to create game entities
-- Handling game state with loops and conditionals
-- Applying randomness with `Math.random()`
-- Structuring code for reusability
-
-## Installation
-
-_No dependencies required!_
-
-1. Clone this repo:  
-   ```bash
-   git clone https://github.com/sadykovIsmail/Java-script/tree/main/04-role-playing-game/
-Open index.html in any modern browser.
-
-## How to Use
-
-1. Clone or download the project files.
-2. Open the main `.js` file in a code editor.
-3. Run it in the browser console or Node.js.
-4. Follow the combat log printed to the console.
-5. Customize characters, stats, or add new enemies to expand the game.
+- State management with module-level variables
+- Arrays of objects to represent game data: locations, weapons, and monsters
+- DOM manipulation: updating text content, toggling element visibility
+- Event-driven programming: button click handlers reassigned dynamically
+- `Math.random()` for damage calculation and random events
+- Conditional logic for combat outcomes and game state transitions
 
 ## Tech Stack
-HTML5 for structure
 
-CSS3 for styling
+- JavaScript
+- HTML
+- CSS
 
-Vanilla JavaScript (ES6+) for logic and localStorage integration
+## Project Structure
 
-## File Structure
-``bash
-calorie-counter/
-├── index.html      # Main landing page
-├── css/
-│   └── styles.css  # App styles
-├── js/
-│   └── script.js      # Core logic
-└── README.md       # Project documentation
+```
+04-role-playing-game/
+├── index.html
+├── script.js
+├── styles.css
+└── README.md
+```
 
-## Contributing
-1) Fork the repo
+## Example Code
 
-2) Create a new branch:
-git checkout -b feature/<your-branch-name>
+```js
+const weapons = [
+  { name: "stick", power: 5 },
+  { name: "dagger", power: 30 },
+  { name: "claw hammer", power: 50 },
+  { name: "sword", power: 100 },
+];
 
-3) Commit your changes:
-git commit -m "Add awesome feature"
+function attack() {
+  const damage = Math.ceil(weapons[currentWeapon].power * Math.random());
+  monsterHealth -= damage;
+  if (monsterHealth <= 0) {
+    defeatMonster();
+  }
+}
+```
 
-4) Push to the branch:
-git push -u origin feature/<your-branch-name>
+## How It Works
 
-5) Open a Pull Request
+Each location is an object containing display text and arrays of button labels paired with handler functions. Navigating to a location calls `update(location)`, which reassigns all three button labels and click handlers simultaneously. Combat is resolved per click: the player deals random weapon-based damage and the monster deals level-based damage in return.
+
+## Diagram
+
+```mermaid
+flowchart TD
+    A[Town Square] --> B[Store]
+    A --> C[Cave]
+    A --> D[Fight Dragon]
+    B --> E[Buy health or weapon]
+    E --> A
+    C --> F[Choose monster]
+    F --> G{Combat round}
+    G -- Player wins --> H[Gain XP and gold]
+    G -- Player loses --> I[Game over]
+    H --> A
+    D --> G
+    G -- Dragon defeated --> J[Win screen]
+```
+
+## Screenshots
+
+![Screenshot](./screenshot.png)
+
+## Run Locally
+
+```bash
+git clone https://github.com/sadykovIsmail/Java-script.git
+cd Java-script/04-role-playing-game
+open index.html
+```

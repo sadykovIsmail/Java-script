@@ -1,65 +1,97 @@
 # Date Formatter
 
-A lightweight web app to parse and display dates in multiple formats. Enter any date string or use the current date to instantly see formatted outputs.
+## Overview
+
+A simple web app that displays today's date and allows the user to switch between different date formats using a dropdown selector. The date is retrieved once on page load using the JavaScript `Date` object, and the selected format is applied whenever the dropdown changes.
+
+Live demo: [https://sadykovismail.github.io/Java-script/09-date-formatter/](https://sadykovismail.github.io/Java-script/09-date-formatter/)
 
 ## Features
 
-- **Custom Date Input**: Type or paste any valid date string (e.g. `2025-05-08`, `May 8, 2025`, `08/05/2025`)  
-- **Preset Formats**: View the date in ISO (`YYYY-MM-DD`), US (`MM/DD/YYYY`), EU (`DD-MM-YYYY`), full month name, and Unix timestamp  
-- **Live Preview**: See formatted results update as you type  
-- **Clear & Reset**: One-click button to clear input and outputs  
-- **Validation**: Alerts you if the entered date is invalid  
+- Displays the current date on page load in the default format: `DD-MM-YYYY`
+- Offers selectable formats via a dropdown: `YYYY-MM-DD` and `MM-DD-YYYY h Hours m Minutes`
+- Updates the displayed date instantly when the format selection changes
+- No external libraries required
 
-## Demo
+## Concepts Practiced
 
-Open `index.html` in your browser or view the live demo:  
-<https://sadykovismail.github.io/Java-script/09-date-formatter>
-
-![Screenshot of the Date Formatter app](./screenshot.png)
-
-## Installation
-
-_No build tools or external dependencies required!_
-
-1. Clone this repository:  
-   ```bash
-   git clone https://github.com/sadykovIsmail/Java-script/tree/main/09-date-formatter
-Open index.html in any modern web browser.
-
-## Usage
-- In the Date Input field, type or paste your date.
-
-- Select one of the Preset Formats from the dropdown (or leave on default).
-
-- View the formatted output in the Results area.
-
-- Click Clear to reset the form.
+- JavaScript `Date` object: `getDate()`, `getMonth()`, `getFullYear()`, `getHours()`, `getMinutes()`
+- `switch` statement for handling multiple format options
+- Template literals for constructing formatted date strings
+- String methods: `split`, `reverse`, `join` for rearranging date parts
+- `addEventListener` with the `change` event on a `<select>` element
 
 ## Tech Stack
-HTML5 for structure
 
-CSS3 for styling and responsive design
+- JavaScript
+- HTML
+- CSS
 
-Vanilla JavaScript (ES6+) for date parsing and formatting
+## Project Structure
 
-## File Structure
-date-formatter/
-├── index.html           # Main HTML page with inline form
-├── css/
-│   └── styles.css       # App styles
-├── js/
-│   └── script.js           # Parsing & formatting logic
-└── README.md            # Project documentation
-## Contributing
-1) Fork the repo
+```
+09-date-formatter/
+├── index.html
+├── script.js
+├── styles.css
+└── README.md
+```
 
-2) Create a new branch:
-git checkout -b feature/<your-branch-name>
+## Example Code
 
-3) Commit your changes:
-git commit -m "Add awesome feature"
+```js
+const date = new Date();
+const day = date.getDate();
+const month = date.getMonth() + 1;
+const year = date.getFullYear();
 
-4) Push to the branch:
-git push -u origin feature/<your-branch-name>
+const formattedDate = `${day}-${month}-${year}`;
+currentDateParagraph.textContent = formattedDate;
 
-5) Open a Pull Request
+dateOptionsSelectElement.addEventListener("change", () => {
+  switch (dateOptionsSelectElement.value) {
+    case "yyyy-mm-dd":
+      currentDateParagraph.textContent = formattedDate
+        .split("-").reverse().join("-");
+      break;
+    case "mm-dd-yyyy-h-mm":
+      currentDateParagraph.textContent =
+        `${month}-${day}-${year} ${date.getHours()} Hours ${date.getMinutes()} Minutes`;
+      break;
+    default:
+      currentDateParagraph.textContent = formattedDate;
+  }
+});
+```
+
+## How It Works
+
+The `Date` object is instantiated once on page load to capture the current date and time components. The default format `DD-MM-YYYY` is displayed immediately. When the user changes the dropdown, a `switch` statement selects the appropriate formatting logic and updates the paragraph element.
+
+## Diagram
+
+```mermaid
+flowchart TD
+    A[Page loads] --> B[new Date - capture day, month, year, hours, minutes]
+    B --> C[Display default format: DD-MM-YYYY]
+    C --> D[User changes dropdown]
+    D --> E{Selected format?}
+    E -- yyyy-mm-dd --> F[Split, reverse, join date parts]
+    E -- mm-dd-yyyy-h-mm --> G[Build string with hours and minutes]
+    E -- default --> H[Restore default format]
+    F --> I[Update paragraph textContent]
+    G --> I
+    H --> I
+```
+
+## Screenshots
+
+![Screenshot](./screenshot.png)
+
+## Run Locally
+
+```bash
+git clone https://github.com/sadykovIsmail/Java-script.git
+cd Java-script/09-date-formatter
+open index.html
+```

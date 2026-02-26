@@ -1,72 +1,93 @@
 # Drum Machine
 
-A browser-based drum machine that lets you play beats, record loops, and experiment with different percussion sounds—all in real time.
+## Overview
+
+A browser-based drum pad instrument where each pad plays an audio sample when clicked or when its mapped keyboard key is pressed. The currently playing pad's name appears in a display area, and the audio resets to the beginning on each trigger to allow rapid repeated hits.
+
+Live demo: [https://sadykovismail.github.io/Java-script/25-drum-machine/](https://sadykovismail.github.io/Java-script/25-drum-machine/)
 
 ## Features
 
-- **Drum Pads**: Click or press mapped keys (e.g. Q, W, E, A, S, D, Z, X, C) to play different drum sounds  
-- **Visual Feedback**: Pads light up when triggered, providing real-time feedback  
-- **Volume Control**: Adjust the master volume with a slider  
-- **Loop Recording**: Record a sequence of pad hits and play it back in a continuous loop  
-- **Clear/Stop**: Clear the current loop or stop playback with a single click  
-- **Responsive Layout**: Works on desktop and mobile screens  
+- Nine drum pads, each mapped to a keyboard key and an audio sample
+- Play any pad by clicking it or pressing its mapped key
+- Display shows the name of the most recently triggered pad
+- Audio resets `currentTime` to zero before each play for instant retriggering
+- Responsive layout for use on desktop and mobile
 
-## Demo
+## Concepts Practiced
 
-Open `index.html` in your browser or view the live demo:  
-<https://sadykovismail.github.io/Java-script/25-drum-machine>
-
-![Screenshot of the Drum Machine app](./screenshot.png)
-
-## Installation
-
-_No build tools or external dependencies required!_
-
-1. Clone this repository:  
-   ```bash
-   git clone https://github.com/sadykovIsmail/Java-script/tree/main/25-drum-machine
-Open index.html in any modern web browser.
-
-## Usage
-Click any drum pad or press its corresponding keyboard key (Q, W, E, A, S, D, Z, X, C) to play a sound.
-
-- Adjust the Volume slider to control the overall volume.
-
-- Click Record to start capturing your pad hits.
-
-- Click Stop to end recording and automatically begin looping your sequence.
-
-- Click Clear to erase the recorded loop and start fresh.
+- HTML Audio API: `audio.currentTime`, `audio.play()`
+- `click` event listeners on multiple pad elements
+- `keydown` event listener on `window` for keyboard input
+- `querySelectorAll` to select all pad elements
+- `toUpperCase` to normalise keyboard event key values
+- DOM text content updates for real-time display feedback
 
 ## Tech Stack
-- HTML5 for structure
 
-- CSS3 for styling and responsive layout
+- JavaScript
+- HTML
+- CSS
 
-- Vanilla JavaScript (ES6+) for audio playback, recording logic, and event handling
+## Project Structure
 
-- Web Audio API for low-latency sound playback
+```
+25-drum-machine/
+├── index.html
+├── script.js
+├── styles.css
+└── README.md
+```
 
-## File Structure
+## Example Code
 
-drum-machine/
-├── index.html           # Main HTML page
-├── css/
-│   └── styles.css       # App styles
-├── js/
-│   └── script.js        # Drum pad logic, recordingplayback
-└── README.md            # Project documentation
+```js
+const pads = document.querySelectorAll(".drum-pad");
 
-## Contributing
-1) Fork the repo
+pads.forEach((pad) => {
+  pad.addEventListener("click", () => {
+    const audio = pad.querySelector("audio");
+    audio.currentTime = 0;
+    audio.play();
+    display.textContent = pad.id;
+  });
+});
 
-2) Create a new branch:
-git checkout -b feature/<your-branch-name>
+window.addEventListener("keydown", (e) => {
+  const pad = document.getElementById(e.key.toUpperCase());
+  if (pad) {
+    pad.querySelector("audio").currentTime = 0;
+    pad.querySelector("audio").play();
+    display.textContent = pad.id;
+  }
+});
+```
 
-3) Commit your changes:
-git commit -m "Add awesome feature"
+## How It Works
 
-4) Push to the branch:
-git push -u origin feature/<your-branch-name>
+Each drum pad element contains an `<audio>` tag as a child. Click listeners find the audio element within the clicked pad and play it. The keydown listener maps the pressed key to a pad element by matching the key character to the element's `id` using `toUpperCase`. Both paths reset `currentTime` to allow rapid repeated triggering.
 
-5) Open a Pull Request
+## Diagram
+
+```mermaid
+flowchart TD
+    A[User clicks pad or presses key] --> B{Input type?}
+    B -- Click --> C[Find audio element inside clicked pad]
+    B -- Keydown --> D[Look up pad element by key.toUpperCase]
+    D --> C
+    C --> E[Set audio.currentTime to 0]
+    E --> F[Call audio.play]
+    F --> G[Update display with pad name]
+```
+
+## Screenshots
+
+![Screenshot](./screenshot.png)
+
+## Run Locally
+
+```bash
+git clone https://github.com/sadykovIsmail/Java-script.git
+cd Java-script/25-drum-machine
+open index.html
+```

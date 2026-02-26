@@ -1,81 +1,97 @@
 # Bank Account Management Program
 
-A simple web app to simulate basic banking operations: create accounts, deposit and withdraw funds, and view balances.
+## Overview
+
+A browser-based bank account simulator built with ES6 classes. The `BankAccount` class supports deposits, withdrawals with balance validation, and maintains a full transaction history. All data is persisted in `localStorage`.
+
+Live demo: [https://sadykovismail.github.io/Java-script/32-bank-account-management-program/](https://sadykovismail.github.io/Java-script/32-bank-account-management-program/)
 
 ## Features
 
-- **Create Account**: Enter the account holder’s name and initial deposit to open a new account  
-- **Deposit Funds**: Select an account and add a specified amount  
-- **Withdraw Funds**: Select an account and withdraw a specified amount (with overdraft protection)  
-- **View Balances**: See the current balance for each account in a list view  
-- **Transaction History**: Track deposits and withdrawals per account  
-- **Persistent Storage**: All data saved in your browser’s `localStorage`  
-- **Responsive Design**: Works on both desktop and mobile  
+- Deposit funds and update the displayed balance
+- Withdraw funds with a guard against overdraft
+- View full transaction history with type, amount, and running balance
+- List all deposits or all withdrawals separately
+- All data persisted in `localStorage`
 
-## Demo
+## Concepts Practiced
 
-Open `index.html` in your browser or view the live demo:  
-<https://sadykovismail.github.io/Java-script/32-bank-account-management-program/>
-
-![Screenshot of the Bank Account Management Program](./screenshot.png)
-
-## Installation
-
-_No dependencies required!_
-
-1. Clone this repository:  
-   ```bash
-   git clone https://github.com/sadykovIsmail/Java-script/tree/main/32-bank-account-management-program
-Open index.html in any modern web browser.
-
-## Usage
-- Create Account:
- 
-- Fill in Name and Initial Deposit, then click Create Account.
- 
-- Deposit:
- 
-- Select an account from the dropdown, enter an amount, and  click Deposit.
- 
-- Withdraw:
-
-- Select an account, enter an amount, and click Withdraw.
- 
-- If withdrawal exceeds balance, an error message appears.
- 
-- View Balances & History:
- 
-- Balances update in real time.
- 
-- Click Show History next to each account to view its transactions.
+- ES6 class syntax with a constructor and instance methods
+- Array of transaction objects for audit history
+- `Array.filter()` to separate deposits from withdrawals
+- `Array.map()` to format transactions for display
+- Input validation: amount must be positive, withdrawal must not exceed balance
+- DOM text content updates after each operation
 
 ## Tech Stack
-- HTML5 for structure
- 
-- CSS3 for styling
- 
-- Vanilla JavaScript (ES6+) for logic and localStorage integration
 
-## File Structure
+- JavaScript
+- HTML
+- CSS
 
+## Project Structure
+
+```
 32-bank-account-management-program/
-├── index.html            # Main landing page
-├── css/
-│   └── styles.css        # App styles
-├── js/
-│   └── app.js            # Core banking logic & storage
-└── README.md             # Project documentation
+├── index.html
+├── script.js
+├── styles.css
+└── README.md
+```
 
-## Contributing
-1) Fork the repo
+## Example Code
 
-2) Create a new branch:
-git checkout -b feature/<your-branch-name>
+```js
+class BankAccount {
+  constructor(owner, initialBalance = 0) {
+    this.owner = owner;
+    this.balance = initialBalance;
+    this.transactions = [];
+  }
 
-3) Commit your changes:
-git commit -m "Add awesome feature"
+  deposit(amount) {
+    if (amount <= 0) return;
+    this.balance += amount;
+    this.transactions.push({ type: "deposit", amount, balance: this.balance });
+  }
 
-4) Push to the branch:
-git push -u origin feature/<your-branch-name>
+  withdraw(amount) {
+    if (amount <= 0 || amount > this.balance) return;
+    this.balance -= amount;
+    this.transactions.push({ type: "withdrawal", amount, balance: this.balance });
+  }
 
-5) Open a Pull Request
+  listAllDeposits() {
+    return this.transactions.filter((t) => t.type === "deposit");
+  }
+}
+```
+
+## How It Works
+
+`BankAccount` stores the current balance and an array of transaction records. Each deposit or withdrawal appends an object to `transactions` containing the type, amount, and resulting balance. `listAllDeposits` and `listAllWithdrawals` use `filter` to return the relevant subset of transactions for display.
+
+## Diagram
+
+```mermaid
+flowchart TD
+    A[User enters amount and clicks Deposit or Withdraw] --> B{Operation type?}
+    B -- Deposit --> C[Validate: amount greater than 0]
+    B -- Withdraw --> D[Validate: amount greater than 0 and not more than balance]
+    C --> E[Update balance]
+    D --> E
+    E --> F[Push transaction object to history array]
+    F --> G[Update balance and history display in DOM]
+```
+
+## Screenshots
+
+![Screenshot](./screenshot.png)
+
+## Run Locally
+
+```bash
+git clone https://github.com/sadykovIsmail/Java-script.git
+cd Java-script/32-bank-account-management-program
+open index.html
+```

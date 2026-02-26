@@ -1,77 +1,85 @@
 # Shopping Cart
 
-A simple web app to browse products, add items to your cart, and manage quantities— all in your browser without a backend.
+## Overview
+
+A front-end shopping cart app where users can browse products, add them to a cart, and see a dynamic total including a tax calculation based on the number of items. Cart contents are persisted in `localStorage`.
+
+Live demo: [https://sadykovismail.github.io/Java-script/30-shopping-cart/](https://sadykovismail.github.io/Java-script/30-shopping-cart/)
 
 ## Features
 
-- **Product Listing**: Displays available products with image, name, price, and description  
-- **Add to Cart**: Click **Add to Cart** on any product to include it in your shopping cart  
-- **Cart View**: See selected items, quantities, individual prices, and subtotal  
-- **Quantity Management**: Increase or decrease item quantities directly in the cart  
-- **Remove Items**: Click the 🗑️ icon to remove an item entirely  
-- **Total Calculation**: Automatically updates cart total as you add/remove/change quantities  
-- **Persistent Storage**: Cart contents saved in `localStorage` so they persist on page reload  
-- **Responsive Design**: Works seamlessly on mobile and desktop  
+- Product listing with name, image, and price
+- Add items to the cart from the product list
+- Cart displays item names, individual prices, and quantities
+- Subtotal calculated using `Array.reduce()`
+- Tax applied based on item count; total reflects subtotal plus tax
+- Cart persisted in `localStorage`
 
-## Demo
+## Concepts Practiced
 
-Open `index.html` in your browser or view the live demo:  
-<https://sadykovismail.github.io/Java-script/30-shopping-cart/>
-
-![Screenshot of the Shopping Cart app](./screenshot.png)
-
-## Installation
-
-_No build tools or external dependencies required!_
-
-1. Clone this repository:  
-   ```bash
-   git clone https://github.com/sadykovIsmail/Java-script/tree/main/30-shopping-cart
-Open index.html in any modern web browser.
-
-## Usage
-- Browse the Product Listing on load.
-
-- Click Add to Cart on any product you wish to purchase.
-
-- Click the Cart icon/button to view your selected items.
-
-- In the cart, use the + and – buttons to adjust quantities.
-
-- Click the 🗑️ icon to remove an item entirely.
-
-- View the Total at the bottom.
-
-- Refresh or revisit the page to see your cart preserved.
+- Arrays of product objects as the data source
+- `Array.find()` to locate an existing cart item for quantity updates
+- `Array.filter()` to remove items from the cart
+- `Array.reduce()` to calculate the cart subtotal
+- DOM event delegation and event listeners
+- `localStorage` for cart persistence across page loads
 
 ## Tech Stack
-HTML5 for structure
 
-CSS3 for styling and responsive layout
+- JavaScript
+- HTML
+- CSS
 
-Vanilla JavaScript (ES6+) for product rendering, cart logic, and localStorage integration
+## Project Structure
 
-## File Structure
+```
+30-shopping-cart/
+├── index.html
+├── script.js
+├── styles.css
+└── README.md
+```
 
-shopping-cart/
-├── index.html           # Main HTML page
-├── css/
-│   └── styles.css       # App styles
-├── js/
-│   ├── products.js      # Array of product data
-│   └── script.js           # Cart logic and UI handlers
-└── README.md            # Project documentation
+## Example Code
 
-## Contributing
-1) Fork the repo
+```js
+function calculateTotal(cartItems) {
+  const subtotal = cartItems.reduce(
+    (acc, item) => acc + item.price * item.quantity,
+    0
+  );
+  const tax = cartItems.length * 1.5;
+  return { subtotal, tax, total: subtotal + tax };
+}
+```
 
-2) Create a new branch:
-git checkout -b feature/<your-branch-name>
+## How It Works
 
-3) Commit your changes:
-git commit -m "Add awesome feature"
+Products are rendered from a JavaScript array. When a product is added to the cart, the cart array is checked for an existing entry using `Array.find()`. If found, the quantity is incremented; otherwise a new cart item is pushed. `calculateTotal` uses `reduce` to compute the subtotal, applies a flat per-item tax, and returns all three pricing values for display.
 
-4) Push to the branch:
-git push -u origin feature/<your-branch-name>
+## Diagram
 
-5) Open a Pull Request
+```mermaid
+flowchart TD
+    A[Page loads] --> B[Render product list from array]
+    B --> C[User clicks Add to Cart]
+    C --> D{Item already in cart?}
+    D -- Yes --> E[Increment quantity]
+    D -- No --> F[Push new cart item]
+    E --> G[Re-render cart]
+    F --> G
+    G --> H[calculateTotal: reduce subtotal, add tax]
+    H --> I[Display subtotal, tax, and total]
+```
+
+## Screenshots
+
+![Screenshot](./screenshot.png)
+
+## Run Locally
+
+```bash
+git clone https://github.com/sadykovIsmail/Java-script.git
+cd Java-script/30-shopping-cart
+open index.html
+```

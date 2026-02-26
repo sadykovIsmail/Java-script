@@ -1,66 +1,92 @@
 # Rock Paper Scissors
 
-A classic hand game implemented as a web app. Play against the computer and see who wins each round!
+## Overview
+
+A browser-based implementation of the classic hand game where the player competes against the computer. The computer generates a random choice each round, and the game tracks cumulative wins, losses, and draws across sessions.
+
+Live demo: [https://sadykovismail.github.io/Java-script/06-rock-paper-scissors-game/](https://sadykovismail.github.io/Java-script/06-rock-paper-scissors-game/)
 
 ## Features
 
-- **Player Choice**: Click Rock, Paper, or Scissors to make your move  
-- **Computer Opponent**: Randomly generates its own choice each round  
-- **Result Display**: Shows “You Win!”, “You Lose!”, or “Draw!” after each play  
-- **Score Tracking**: Keeps a running tally of wins, losses, and draws  
-- **Reset Game**: Clear scores and start fresh at any time  
+- Three choice buttons: Rock, Paper, and Scissors
+- Computer opponent that generates a random selection each round
+- Result message displayed after every round: win, lose, or draw
+- Score tracker for wins, losses, and draws
+- Reset button to clear scores and start a new game
 
-## Demo
+## Concepts Practiced
 
-Open `index.html` in your browser or visit the live demo:  
-<https://sadykovismail.github.io/Java-script/06-rock-paper-scissors-game/>
-
-![Screenshot of the Rock Paper Scissors app](./screenshot.png)
-
-## Installation
-
-_No build or dependencies required!_
-
-1. Clone this repo:  
-   ```bash
-   git clone https://github.com/sadykovIsmail/Java-script/tree/main/06-rock-paper-scissors-game
-Open index.html in any modern browser.
-
-## Usage
-Click one of the three buttons: Rock, Paper, or Scissors.
-
-Watch the computer’s choice appear.
-
-See the result message and updated score.
-
-To start over, click Reset.
+- `Math.random()` and `Math.floor()` for random computer choice
+- Conditional logic to determine the round winner
+- DOM manipulation to update the result message and score display
+- Event listeners on multiple buttons
+- Module-level variables for game state (score counters)
 
 ## Tech Stack
-- HTML5 for markup
 
-- CSS3 for styling and responsive layout
+- JavaScript
+- HTML
+- CSS
 
-- Vanilla JavaScript (ES6+) for game logic and DOM manipulation
+## Project Structure
 
-## File Structure
-``bash
-rock-paper-scissors/
-├── index.html         # Main page
-├── css/
-│   └── styles.css     # App styles
-├── js/
-│   └── script.js        # Game logic
-└── README.md          # Project documentation
-## Contributing
-1) Fork the repo
+```
+06-rock-paper-scissors-game/
+├── index.html
+├── script.js
+├── styles.css
+└── README.md
+```
 
-2) Create a new branch:
-git checkout -b feature/<your-branch-name>
+## Example Code
 
-3) Commit your changes:
-git commit -m "Add awesome feature"
+```js
+const choices = ["Rock", "Paper", "Scissors"];
 
-4) Push to the branch:
-git push -u origin feature/<your-branch-name>
+function getComputerChoice() {
+  return choices[Math.floor(Math.random() * choices.length)];
+}
 
-5) Open a Pull Request
+function determineWinner(player, computer) {
+  if (player === computer) return "Draw";
+  if (
+    (player === "Rock" && computer === "Scissors") ||
+    (player === "Paper" && computer === "Rock") ||
+    (player === "Scissors" && computer === "Paper")
+  ) {
+    return "Win";
+  }
+  return "Lose";
+}
+```
+
+## How It Works
+
+When the player clicks a choice button, the computer's random selection is generated. The `determineWinner` function compares both choices using a set of winning conditions. The result updates the DOM message and increments the appropriate score counter.
+
+## Diagram
+
+```mermaid
+flowchart TD
+    A[Player clicks Rock, Paper, or Scissors] --> B[Generate computer choice with Math.random]
+    B --> C[Compare player and computer choices]
+    C --> D{Result?}
+    D -- Win --> E[Increment win counter]
+    D -- Lose --> F[Increment loss counter]
+    D -- Draw --> G[Increment draw counter]
+    E --> H[Update result message and score display]
+    F --> H
+    G --> H
+```
+
+## Screenshots
+
+![Screenshot](./screenshot.png)
+
+## Run Locally
+
+```bash
+git clone https://github.com/sadykovIsmail/Java-script.git
+cd Java-script/06-rock-paper-scissors-game
+open index.html
+```

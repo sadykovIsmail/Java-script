@@ -1,75 +1,89 @@
-# Flash Card Quiz
+# Flashcard Quiz
 
-A web app for creating and studying flashcard quizzes. Perfect for self-testing vocabulary, formulas, or any Q&A pairs.
+## Overview
+
+An interactive flashcard study app that shuffles a deck of question-and-answer cards using the Fisher-Yates algorithm, presents them one at a time, tracks correct answers, and displays a final score. Card data and progress are persisted in `localStorage`.
+
+Live demo: [https://sadykovismail.github.io/Java-script/18-flashcard-quiz/](https://sadykovismail.github.io/Java-script/18-flashcard-quiz/)
 
 ## Features
 
-- **Create Flashcards**: Add question–answer pairs on the fly  
-- **Quiz Mode**: Flip through cards and try to answer before revealing  
-- **Reveal Answer**: Click **Show Answer** to check yourself  
-- **Score Tracking**: Mark each card as “Correct” or “Incorrect” and see your total score  
-- **Categories**: Group cards by topic or subject  
-- **Persistent Storage**: Saves your flashcards in `localStorage` so you never lose progress  
-- **Clear & Reset**: Remove all cards or reset scores with one click  
-- **Responsive Design**: Works across desktop and mobile  
+- Shuffles the card deck before each session using the Fisher-Yates algorithm
+- Displays one card at a time with a reveal-answer button
+- Tracks the number of correct answers during the session
+- Shows a final score when the deck is exhausted
+- Persists card data in `localStorage` across page refreshes
 
-## Demo
+## Concepts Practiced
 
-Open `index.html` in your browser or view the live demo:  
-<https://sadykovismail.github.io/Java-script/18-flashcard-quiz/>
-
-![Screenshot of the Flash Card Quiz app](./screenshot.png)
-
-## Installation
-
-_No build tools or external dependencies required!_
-
-1. Clone this repository:  
-   ```bash
-   git clone https://github.com/sadykovIsmail/Java-script/tree/main/18-flashcard-quiz
-Open index.html in any modern web browser.
-
-## Usage
-- Add Cards: Enter a question in the Front field and the answer in the Back field, then click Add Card.
-
-- Start Quiz: Click Quiz Mode to begin reviewing cards.
-
-- Answer: Think of your answer, then click Show Answer to reveal.
-
-- Score: Click Correct or Incorrect to record your response.
-
-- Review: Navigate between cards using Next and Previous.
-
-- Categories: Use the dropdown to filter cards by category.
-
-- Reset: Click Clear All Cards or Reset Scores to start over.
+- Fisher-Yates shuffle algorithm for unbiased array randomisation
+- `localStorage` for data persistence with `JSON.parse` and `JSON.stringify`
+- Recursive or iterative card advancement logic
+- DOM element creation and dynamic rendering
+- Event listeners and callback functions
+- Conditional rendering based on quiz state
 
 ## Tech Stack
-HTML5 for structure
 
-CSS3 for styling and responsive layout
+- JavaScript
+- HTML
+- CSS
 
-Vanilla JavaScript (ES6+) for card management, quiz logic, and localStorage integration
+## Project Structure
 
-## File Structure
-flash-card-quiz/
-├── index.html            # Main HTML page
-├── css/
-│   └── styles.css        # App styles
-├── js/
-│   └── script.js            # Flashcard & quiz logic
-└── README.md             # Project documentation
+```
+18-flashcard-quiz/
+├── index.html
+├── script.js
+├── styles.css
+└── README.md
+```
 
-## Contributing
-1) Fork the repo
+## Example Code
 
-2) Create a new branch:
-git checkout -b feature/<your-branch-name>
+```js
+function shuffleArray(array) {
+  for (let i = array.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [array[i], array[j]] = [array[j], array[i]];
+  }
+  return array;
+}
 
-3) Commit your changes:
-git commit -m "Add awesome feature"
+function callCard(index) {
+  const card = shuffledCards[index];
+  // Render card question, bind reveal and next buttons
+}
+```
 
-4) Push to the branch:
-git push -u origin feature/<your-branch-name>
+## How It Works
 
-5) Open a Pull Request
+On quiz start, the cards array is shuffled in place using Fisher-Yates, ensuring each permutation is equally likely. `callCard` renders the current card's question and attaches click handlers to reveal the answer and advance to the next card. A counter tracks correct responses, and when all cards have been shown, the final score is displayed.
+
+## Diagram
+
+```mermaid
+flowchart TD
+    A[User starts quiz] --> B[Load cards from localStorage]
+    B --> C[Fisher-Yates shuffle cards array]
+    C --> D[Render first card question]
+    D --> E[User clicks Show Answer]
+    E --> F[Reveal answer on card]
+    F --> G[User marks Correct or Incorrect]
+    G --> H{More cards?}
+    H -- Yes --> I[Advance to next card]
+    I --> D
+    H -- No --> J[Display final score]
+```
+
+## Screenshots
+
+![Screenshot](./screenshot.png)
+
+## Run Locally
+
+```bash
+git clone https://github.com/sadykovIsmail/Java-script.git
+cd Java-script/18-flashcard-quiz
+open index.html
+```

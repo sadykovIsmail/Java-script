@@ -1,71 +1,89 @@
-# Permute String
+# String Permutations App
 
-A web app to generate all permutations of a given string. Enter any text and instantly see every unique arrangement of its characters.
+## Overview
+
+A web app that generates all permutations of a user-supplied string using a recursive backtracking algorithm. The total count and the complete list of permutations are displayed after clicking the generate button.
+
+Live demo: [https://sadykovismail.github.io/Java-script/33-permute-string-app/](https://sadykovismail.github.io/Java-script/33-permute-string-app/)
 
 ## Features
 
-- **String Input**: Type or paste any text string  
-- **Generate Permutations**: Click **Permute** to compute all unique permutations  
-- **Result List**: View each permutation in a scrollable list  
-- **Copy to Clipboard**: One-click button to copy all permutations  
-- **Clear & Reset**: Clear input and results with a single click  
-- **Responsive Design**: Works smoothly on desktop and mobile  
+- Accepts any string input from the user
+- Generates all permutations recursively using backtracking
+- Displays the total permutation count
+- Lists all permutations in a scrollable output area
+- Clear button resets input and results
 
-## Demo
+## Concepts Practiced
 
-Open `index.html` in your browser or view the live demo:  
-<https://sadykovismail.github.io/Java-script/33-permute-string-app/>
-
-![Screenshot of the Permute String app](./screenshot.png)
-
-## Installation
-
-_No build tools or external dependencies required!_
-
-1. Clone this repository:  
-   ```bash
-   git clone https://github.com/sadykovIsmail/Java-script/tree/main/33-permute-string-app
-Open index.html in any modern web browser.
-
-## Usage
-- In the Input String field, type or paste your text (e.g.  abc).
-
-- Click the Permute button (or press Enter).
- 
-- See the list of all unique permutations appear below.
- 
-- Click Copy All to copy every permutation to your clipboard.
- 
-- Click Clear to reset the input and remove results.
+- Recursion with a base case and recursive case
+- Backtracking by building a prefix string and iterating remaining characters
+- `Set` to collect results and optionally deduplicate for strings with repeated characters
+- String `slice` to construct substrings by removing the character at each position
+- Array to accumulate results passed by reference across recursive calls
 
 ## Tech Stack
-- HTML5 for structure
 
-- CSS3 for styling and responsive layout
- 
-- Vanilla JavaScript (ES6+) for permutation algorithm and DOM updates
+- JavaScript
+- HTML
+- CSS
 
-## File Structure
+## Project Structure
 
-permute-string/
-├── index.html           # Main HTML page
-├── css/
-│   └── styles.css       # App styles
-├── js/
-│   └── script.js        # Permutation logic and UI handlers
-|
-└── README.md            # Project documentation
+```
+33-permute-string-app/
+├── index.html
+├── script.js
+├── styles.css
+└── README.md
+```
 
-## Contributing
-1) Fork the repo
+## Example Code
 
-2) Create a new branch:
-git checkout -b feature/<your-branch-name>
+```js
+function permuteString(str, prefix = "", results = []) {
+  if (str.length === 0) {
+    results.push(prefix);
+    return;
+  }
+  for (let i = 0; i < str.length; i++) {
+    permuteString(
+      str.slice(0, i) + str.slice(i + 1),
+      prefix + str[i],
+      results
+    );
+  }
+  return results;
+}
+```
 
-3) Commit your changes:
-git commit -m "Add awesome feature"
+## How It Works
 
-4) Push to the branch:
-git push -u origin feature/<your-branch-name>
+At each recursive level, the function iterates over the remaining characters in `str`. For each position `i`, it picks that character, appends it to the `prefix`, and recurses with the remaining characters (the string with index `i` removed). When `str` is empty, the `prefix` is a complete permutation and is added to `results`. The total number of permutations for a string of length n is n factorial.
 
-5) Open a Pull Request
+## Diagram
+
+```mermaid
+flowchart TD
+    A[User enters string and clicks Permute] --> B[permuteString called with full string and empty prefix]
+    B --> C{str.length equals 0?}
+    C -- Yes --> D[Push prefix to results array]
+    C -- No --> E[Loop over each character in str]
+    E --> F[Remove character at index i from str]
+    F --> G[Append character to prefix]
+    G --> B
+    D --> H[All permutations collected]
+    H --> I[Display count and list in DOM]
+```
+
+## Screenshots
+
+![Screenshot](./screenshot.png)
+
+## Run Locally
+
+```bash
+git clone https://github.com/sadykovIsmail/Java-script.git
+cd Java-script/33-permute-string-app
+open index.html
+```
