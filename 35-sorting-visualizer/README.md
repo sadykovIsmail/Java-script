@@ -1,73 +1,96 @@
 # Sorting Visualizer
 
-An interactive web app to visualize common sorting algorithms in action. Learn how each algorithm orders an array step by step.
+## Overview
+
+An interactive web app that visualises the bubble sort algorithm step by step on a randomly generated array of five numbers. The elements being compared at each step are highlighted with a dashed red border, and `setTimeout` creates a delay between steps to make the process visible.
+
+Live demo: [https://sadykovismail.github.io/Java-script/35-sorting-visualizer/](https://sadykovismail.github.io/Java-script/35-sorting-visualizer/)
 
 ## Features
 
-- **Algorithm Selection**: Choose from Bubble Sort, Selection Sort, Insertion Sort, Merge Sort, Quick Sort, and Heap Sort  
-- **Array Generation**: Randomize a new array of adjustable size (e.g. 10–100 elements)  
-- **Speed Control**: Slider to adjust animation speed (slow ↔ fast)  
-- **Step-by-Step Animation**: Watch comparisons and swaps highlighted in real time  
-- **Pause / Resume**: Pause the animation at any point and resume when ready  
-- **Responsive Design**: Works on desktop and tablet layouts  
+- Generates a random array of five integers on page load
+- Runs bubble sort with a visual step-by-step animation
+- Highlights the two currently compared elements at each step
+- Configurable animation delay between comparison steps
+- Generate a new random array and restart at any time
 
-## Demo
+## Concepts Practiced
 
-Open `index.html` in your browser or view the live demo:  
-<https://sadykovismail.github.io/Java-script/35-sorting-visualizer/>
+- Bubble sort algorithm: nested loops with adjacent comparisons and swaps
+- `Math.random()` and `Math.floor()` for random number generation
+- `setTimeout` for creating timed delays between animation steps
+- DOM element creation and styling for rendering array bars
+- CSS class manipulation for highlighting compared elements
+- Array destructuring for swap syntax
 
-![Screenshot of the Sorting Visualizer app](./screenshot.png)
+## Tech Stack
 
-## Installation
+- JavaScript
+- HTML
+- CSS
 
-_No build tools or external dependencies required!_
+## Project Structure
 
-1. Clone this repository:  
-   ```bash
-   git clone https://github.com/sadykovIsmail/Java-script/tree/main/35-sorting-visualizer
-Open index.html in any modern web browser.
+```
+35-sorting-visualizer/
+├── index.html
+├── script.js
+├── styles.css
+└── README.md
+```
 
-## Usage
-- Select your desired Sorting Algorithm from the dropdown.
+## Example Code
 
-- Use Array Size input to choose how many elements to - visualize and click Generate Array.
- 
-- Adjust the Speed slider to control how fast the animation runs.
+```js
+function generateArray() {
+  return Array.from({ length: 5 }, () => Math.floor(Math.random() * 100) + 1);
+}
 
-- Click Start to begin the visualization.
- 
-- Use Pause to halt the animation and Resume to continue.
- 
-- After completion, you can generate a new array or switch algorithms.
+function bubbleSort(arr, container) {
+  let delay = 0;
+  for (let i = 0; i < arr.length; i++) {
+    for (let j = 0; j < arr.length - 1 - i; j++) {
+      setTimeout(() => {
+        highlightCurrentEls(container, j, j + 1);
+        if (arr[j] > arr[j + 1]) {
+          [arr[j], arr[j + 1]] = [arr[j + 1], arr[j]];
+          fillArrContainer(container, arr);
+        }
+      }, delay);
+      delay += 300;
+    }
+  }
+}
+```
 
-- ## Tech Stack
-- HTML5 for layout
- 
-- CSS3 for styling and responsive design
- 
-- Vanilla JavaScript (ES6+) for array generation, algorithm logic, and DOM animation
+## How It Works
 
-## File Structure
+Each comparison step is scheduled with `setTimeout` at increasing delays, creating the appearance of animation. `highlightCurrentEls` adds a dashed border to the two elements at positions `j` and `j+1`. If they are out of order, a destructuring swap reorders them and `fillArrContainer` re-renders the entire array to reflect the new order.
 
-sorting-visualizer/
-├── index.html            # Main HTML page
-├── css/
-│   └── styles.css        # App styles
-├── js/
-│   ├── script.js            # Main visualization logic
-│
-└── README.md             # Project documentation
+## Diagram
 
-## Contributing
-1) Fork the repo
+```mermaid
+flowchart TD
+    A[Generate random array] --> B[Render array as span elements]
+    B --> C[Outer loop: i from 0 to length]
+    C --> D[Inner loop: j from 0 to length minus 1 minus i]
+    D --> E[setTimeout: highlight elements at j and j+1]
+    E --> F{arr at j greater than arr at j+1?}
+    F -- Yes --> G[Swap elements, re-render array]
+    F -- No --> H[Move to next comparison]
+    G --> H
+    H --> D
+    D --> I[Sorting complete]
+```
 
-2) Create a new branch:
-git checkout -b feature/<your-branch-name>
+## Screenshots
 
-3) Commit your changes:
-git commit -m "Add awesome feature"
+![Screenshot](./screenshot.png)
 
-4) Push to the branch:
-git push -u origin feature/<your-branch-name>
+## Run Locally
 
-5) Open a Pull Request
+```bash
+git clone https://github.com/sadykovIsmail/Java-script.git
+cd Java-script/35-sorting-visualizer
+open index.html
+```

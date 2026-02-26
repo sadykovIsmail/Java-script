@@ -1,74 +1,100 @@
-# Project Idea Generator
+# Project Idea Board
 
-A fun web app that generates random project ideas to kickstart your next coding adventure. Perfect for overcoming “what should I build next?” moments.
+## Overview
+
+An object-oriented project idea manager that uses ES6 classes to model individual ideas and a board that manages them. Ideas can be pinned to move them to the top of the list. The `ProjectIdeaBoard` class provides methods for adding, pinning, unpinning, and counting ideas.
+
+Live demo: [https://sadykovismail.github.io/Java-script/31-project-idea/](https://sadykovismail.github.io/Java-script/31-project-idea/)
 
 ## Features
 
-- **Random Idea Generation**: Click **New Idea** to receive a fresh project suggestion  
-- **Categories**: Filter ideas by category (e.g. Web, Mobile, Game, Data, Utility)  
-- **Copy to Clipboard**: One-click button to copy the idea text for easy sharing or note-taking  
-- **Save Favorites**: Mark ideas as favorites and view them in a dedicated list  
-- **Reset Favorites**: Clear your favorites list with one click  
-- **Responsive Design**: Works seamlessly on desktop and mobile  
+- Add new project ideas with a title, description, and status
+- Pin ideas to move them to the front of the board
+- Unpin ideas to return them to their original position
+- Count the total number of ideas on the board
+- Format all ideas as a readable string for display
 
-## Demo
+## Concepts Practiced
 
-Open `index.html` in your browser or view the live demo:  
-<https://sadykovismail.github.io/Java-script/31-project-idea/>
-
-![Screenshot of the Project Idea Generator app](./screenshot.png)
-
-## Installation
-
-_No build tools or external dependencies required!_
-
-1. Clone this repository:
-   ```bash
-   git clone https://github.com/sadykovIsmail/Java-script/tree/main/31-project-idea
-Open index.html in any modern web browser.
-
-## Usage
-- Click the New Idea button to generate a project suggestion.
-
-- Use the Category dropdown to limit ideas to a specific - domain.
- 
-- Click Copy to copy the suggestion to your clipboard.
- 
-- Click the ⭐ icon to add the idea to your Favorites list.
- 
-- View your favorites in the sidebar and click Reset Favorites to clear.
+- ES6 class syntax with constructors and methods
+- Object status values as an enumeration pattern
+- `Array.unshift` to prepend pinned items
+- `Array.shift` to remove and return the first element
+- Template literals for formatting multi-line output
+- Separating data modelling (`ProjectIdea`) from collection management (`ProjectIdeaBoard`)
 
 ## Tech Stack
-- HTML5 for markup
 
-- CSS3 for styling and responsive layout
- 
-- Vanilla JavaScript (ES6+) for idea generation logic, - filtering, and storage
- 
-- localStorage for persisting favorite ideas
+- JavaScript
+- HTML
 
-## File Structure
+## Project Structure
 
-project-idea-generator/
-├── index.html             # Main HTML page
-├── css/
-│   └── styles.css         # App styles
-├── js/
-│   └── script.js           # Generator logic, filters
-|
-└── README.md              # Project documentation
+```
+31-project-idea/
+├── index.html
+├── script.js
+└── README.md
+```
 
+## Example Code
 
-## Contributing
-1) Fork the repo
+```js
+class ProjectIdea {
+  constructor(title, description) {
+    this.title = title;
+    this.description = description;
+    this.status = "active";
+  }
+}
 
-2) Create a new branch:
-git checkout -b feature/<your-branch-name>
+class ProjectIdeaBoard {
+  constructor() {
+    this.ideas = [];
+  }
 
-3) Commit your changes:
-git commit -m "Add awesome feature"
+  addIdea(idea) {
+    this.ideas.push(idea);
+  }
 
-4) Push to the branch:
-git push -u origin feature/<your-branch-name>
+  pinIdea(idea) {
+    this.ideas = this.ideas.filter((i) => i !== idea);
+    this.ideas.unshift(idea);
+    idea.status = "pinned";
+  }
 
-5) Open a Pull Request
+  getCount() {
+    return this.ideas.length;
+  }
+}
+```
+
+## How It Works
+
+`ProjectIdea` models a single idea as an object with a title, description, and mutable status. `ProjectIdeaBoard` holds an array of ideas and provides methods to manipulate it. Pinning an idea removes it from the array and prepends it using `unshift`, placing it visually at the top of the list.
+
+## Diagram
+
+```mermaid
+flowchart TD
+    A[User adds new idea] --> B[new ProjectIdea with title and description]
+    B --> C[board.addIdea: push to ideas array]
+    C --> D[Render board]
+    D --> E[User pins an idea]
+    E --> F[Filter out pinned idea from array]
+    F --> G[Unshift idea to front of array]
+    G --> H[Set idea.status to pinned]
+    H --> D
+```
+
+## Screenshots
+
+![Screenshot](./screenshot.png)
+
+## Run Locally
+
+```bash
+git clone https://github.com/sadykovIsmail/Java-script.git
+cd Java-script/31-project-idea
+open index.html
+```

@@ -1,71 +1,83 @@
 # Recipe Ingredient Converter
 
-A handy web app to convert ingredient measurements between different units. Perfect for scaling recipes or adapting between metric and imperial systems.
+## Overview
+
+A web app that converts recipe ingredient quantities between units (cups, grams, ounces, teaspoons) and adjusts the amounts for different serving sizes. The conversion logic uses curried higher-order functions to cleanly compose unit and serving transformations.
+
+Live demo: [https://sadykovismail.github.io/Java-script/34-recipe-ingredient-converter/](https://sadykovismail.github.io/Java-script/34-recipe-ingredient-converter/)
 
 ## Features
 
-- **Amount Input**: Enter a numeric value for the ingredient amount  
-- **Unit Selection**: Choose source and target units (cups, tablespoons, teaspoons, grams, milliliters)  
-- **Real-Time Conversion**: Results update instantly as you type or change units  
-- **Ingredient Density**: Supports common ingredients (flour, sugar, butter, water) with density-based weight/volume conversion  
-- **Clear & Reset**: One-click button to clear inputs and results  
-- **Responsive Design**: Works on desktop and mobile  
+- Convert ingredient quantities between cups, grams, ounces, and teaspoons
+- Adjust converted quantities for a target serving count
+- Results formatted to two decimal places
+- Curried functions enable reusable, composable conversion logic
+- Form-based UI with instant result display
 
-## Demo
+## Concepts Practiced
 
-Open `index.html` in your browser or view the live demo:  
-<https://sadykovismail.github.io/Java-script/34-recipe-ingredient-converter/>
+- Currying: functions that return functions for partial application
+- Object lookup tables for unit conversion rates
+- `Array.forEach` for processing multiple ingredient entries
+- `Number.toFixed()` for fixed-decimal output
+- Form submission handling with `preventDefault`
+- Higher-order functions as a functional programming pattern
 
-![Screenshot of the Recipe Ingredient Converter app](./screenshot.png)
-
-## Installation
-
-_No build tools or external dependencies required!_
-
-1. Clone this repository:  
-   ```bash
-   git clone https://github.com/sadykovIsmail/Java-script/tree/main/34-recipe-ingredient-converter
-Open index.html in any modern web browser.
-
-## Usage
-- In the Amount field, type the numeric quantity (e.g. 1.5).
-
-- Select the From unit and To unit from the dropdowns.
- 
-- Choose your Ingredient if converting between weight and - volume.
- 
-- View the converted value instantly below.
- 
-- Click Clear to reset all fields.
- 
 ## Tech Stack
-- HTML5 for markup
- 
-- CSS3 for styling and responsive layout
 
-- Vanilla JavaScript (ES6+) for conversion logic, including density lookup and unit math
+- JavaScript
+- HTML
+- CSS
 
-## File Structure
+## Project Structure
 
-recipe-ingredient-converter/
-├── index.html                # Main HTML page with form and results
-├── css/
-│   └── styles.css            # App styles
-├── js/
-│   └── script.js             # Conversion logic 
-|
-└── README.md                 # Project documentation
+```
+34-recipe-ingredient-converter/
+├── index.html
+├── script.js
+├── styles.css
+└── README.md
+```
 
-## Contributing
-1) Fork the repo
+## Example Code
 
-2) Create a new branch:
-git checkout -b feature/<your-branch-name>
+```js
+const conversionRates = {
+  cup: { gram: 240, ounce: 8.45, teaspoon: 48 },
+  gram: { cup: 1 / 240, ounce: 0.035, teaspoon: 0.2 },
+};
 
-3) Commit your changes:
-git commit -m "Add awesome feature"
+const convertQuantity = (fromUnit) => (toUnit) => (quantity) =>
+  quantity * (conversionRates[fromUnit]?.[toUnit] ?? 1);
 
-4) Push to the branch:
-git push -u origin feature/<your-branch-name>
+const adjustForServings = (baseQuantity) => (newServings) =>
+  (baseQuantity / baseServings) * newServings;
+```
 
-5) Open a Pull Request
+## How It Works
+
+`convertQuantity` is a curried function: calling it with the source unit returns a function expecting the target unit, which in turn returns a function expecting the quantity. This allows creating reusable converters such as `const cupToGram = convertQuantity("cup")("gram")`. Serving adjustment follows the same pattern, scaling the base quantity proportionally.
+
+## Diagram
+
+```mermaid
+flowchart TD
+    A[User enters quantity, from unit, to unit, servings] --> B[convertQuantity from to quantity]
+    B --> C[Look up conversion rate in table]
+    C --> D[Multiply quantity by rate]
+    D --> E[adjustForServings: scale by new serving count]
+    E --> F[toFixed 2 for display]
+    F --> G[Render result in DOM]
+```
+
+## Screenshots
+
+![Screenshot](./screenshot.png)
+
+## Run Locally
+
+```bash
+git clone https://github.com/sadykovIsmail/Java-script.git
+cd Java-script/34-recipe-ingredient-converter
+open index.html
+```

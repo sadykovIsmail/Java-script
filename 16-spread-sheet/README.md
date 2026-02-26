@@ -1,77 +1,88 @@
-# Spreadsheet App
+# Spreadsheet
 
-A lightweight web-based spreadsheet for basic data entry, calculations, and CSV import/export—all in your browser.
+## Overview
+
+An interactive in-browser spreadsheet that supports cell references, ranges, and custom formula functions. Formulas are entered with an `=` prefix and evaluated recursively, allowing cells to reference other cells whose values are themselves computed.
+
+Live demo: [https://sadykovismail.github.io/Java-script/16-spread-sheet/](https://sadykovismail.github.io/Java-script/16-spread-sheet/)
 
 ## Features
 
-- **Editable Grid**: Click any cell to enter or edit data  
-- **Add/Remove Rows & Columns**: Dynamically insert or delete rows and columns  
-- **Basic Formulas**: Support for `SUM`, `AVERAGE`, `MIN`, `MAX`—just start a cell with `=` (e.g. `=SUM(A1:A5)`)  
-- **CSV Import/Export**: Load data from CSV files and download your sheet as a CSV  
-- **Cell Formatting**: Apply bold, italic, or background colors to selected cells  
-- **Persistent Storage**: Automatically saves your sheet in `localStorage` so nothing is lost on refresh  
-- **Keyboard Navigation**: Use arrow keys, Enter, and Tab to move between cells  
-- **Responsive Design**: Works on desktop and tablet layouts  
+- Editable grid of labelled cells (columns A-J, rows 1-99)
+- Formula evaluation triggered when a cell's value starts with `=`
+- Support for cell references (e.g. `A1`), ranges (e.g. `A1:B3`), and functions
+- Built-in spreadsheet functions: `sum`, `average`, `median`, `even`, `increment`, `someeven`, `everyeven`, `random`, `range`, `nodupes`
+- Recursive formula evaluation resolves nested cell references
 
-## Demo
+## Concepts Practiced
 
-Open `index.html` in your browser or view the live demo:  
-<https://sadykovismail.github.io/Java-script/16-spread-sheet/>
-
-![Screenshot of the Spreadsheet App](./screenshot.png)
-
-## Installation
-
-_No build tools or external dependencies required!_
-
-1. Clone this repository:  
-   ```bash
-   git clone https://github.com/sadykovIsmail/Java-script/tree/main/16-spread-sheet
-Open index.html in any modern web browser.
-
-## Usage
-- Edit Cells: Click a cell, type your data or formula (= prefix), and press Enter.
-
-- Navigate: Use arrow keys, Enter, and Tab to move between cells.
-
-- Add/Remove: Click the “+” or “–” icons in the row/column headers to insert or delete.
-
-- Format: Select one or more cells and click the Bold, Italic, or Fill Color buttons.
-
-- Import CSV: Click Import, choose a .csv file, and your data will populate the sheet.
-
-- Export CSV: Click Export to download the current sheet as a CSV file.
-
-- Save: Your work is auto-saved in localStorage. To start fresh, click Clear Sheet.
+- Regular expressions for parsing cell references, ranges, and function calls
+- Recursive function evaluation: `evalFormula` calls itself to resolve referenced cells
+- Higher-order functions and closures for spreadsheet function definitions
+- `Map` for grid cell storage
+- String `replace` with callback functions for substitution
+- `eval` for arithmetic expression evaluation on cleaned formula strings
 
 ## Tech Stack
-- HTML5 for structure
 
-- CSS3 for styling and responsive layout
+- JavaScript
+- HTML
+- CSS
 
-- Vanilla JavaScript (ES6+) for grid management, formula parsing, and storage
+## Project Structure
 
-## File Structure
+```
+16-spread-sheet/
+├── index.html
+├── script.js
+├── styles.css
+└── README.md
+```
 
-spreadsheet-app/
-├── index.html           # Main HTML page with embedded toolbar
-├── css/
-│   └── styles.css       # App styles
-├── js/
-│   ├── script.js           # Core grid & UI logic
-│
-└── README.md            # Project documentation
+## Example Code
 
-## Contributing
-1) Fork the repo
+```js
+const spreadsheetFunctions = {
+  sum: (nums) => nums.reduce((acc, val) => acc + val, 0),
+  average: (nums) => spreadsheetFunctions.sum(nums) / nums.length,
+  median: (nums) => {
+    const sorted = nums.sort((a, b) => a - b);
+    const mid = Math.floor(sorted.length / 2);
+    return sorted.length % 2 ? sorted[mid] : (sorted[mid - 1] + sorted[mid]) / 2;
+  },
+};
 
-2) Create a new branch:
-git checkout -b feature/<your-branch-name>
+function evalFormula(x, cells) {
+  // Expand ranges, resolve cell references, apply functions, evaluate arithmetic
+}
+```
 
-3) Commit your changes:
-git commit -m "Add awesome feature"
+## How It Works
 
-4) Push to the branch:
-git push -u origin feature/<your-branch-name>
+When a cell value starts with `=`, `evalFormula` is called. The formula string is processed in multiple passes: ranges are expanded to comma-separated cell references, cell references are replaced with their computed values (recursively), and named functions are applied. The remaining arithmetic expression is evaluated to produce the final numeric result.
 
-5) Open a Pull Request
+## Diagram
+
+```mermaid
+flowchart TD
+    A[User types formula starting with =] --> B[evalFormula called]
+    B --> C[Expand range references: A1:B2 -> A1,A2,B1,B2]
+    C --> D[Replace cell references with computed values]
+    D --> E{More cell references?}
+    E -- Yes --> D
+    E -- No --> F[Apply named functions: sum, average, etc.]
+    F --> G[Evaluate remaining arithmetic expression]
+    G --> H[Update cell display with result]
+```
+
+## Screenshots
+
+![Screenshot](./screenshot.png)
+
+## Run Locally
+
+```bash
+git clone https://github.com/sadykovIsmail/Java-script.git
+cd Java-script/16-spread-sheet
+open index.html
+```

@@ -1,70 +1,98 @@
 # Calorie Counter
 
-A simple web app to track your daily calorie intake. Quickly add foods and see your running total to stay on target with your nutrition goals.
+## Overview
+
+A daily calorie tracking web app that lets users set a calorie budget and log food and exercise entries across five categories: breakfast, lunch, dinner, snacks, and exercise. The app calculates remaining or surplus calories and flags invalid input values using regular expressions.
+
+Live demo: [https://sadykovismail.github.io/Java-script/05-calorie-counter/](https://sadykovismail.github.io/Java-script/05-calorie-counter/)
 
 ## Features
 
-- **Add Entry**: Input a food name and its calorie count  
-- **Live Total**: See your total calories update in real time
-- **List Management**: Edit or remove any entry  
-- **Persistent Storage**: Data is saved in your browser’s `localStorage` so your list stays intact on refresh  
+- Set a daily calorie budget
+- Add multiple named entries to any meal category or the exercise category
+- Calculate total consumed and burned calories against the budget
+- Display a surplus or deficit result with colour-coded feedback
+- Detect and reject invalid input values such as scientific notation
+- Clear all entries and reset the form with one click
 
-## Demo
+## Concepts Practiced
 
-Open `index.html` in your browser or visit the live demo:  
-<https://sadykovismail.github.io/Java-script/05-calorie-counter/>
-
-
-![Screenshot of the Calorie Counter app](./screenshot.png)
-
-## Installation
-
-_No dependencies required!_
-
-1. Clone this repo:  
-   ```bash
-   git clone https://github.com/sadykovIsmail/Java-script/tree/main/05-calorie-counter
-Open index.html in any modern browser.
-
-## Usage
-1) In the Food field, type the name of your meal or snack.
-
-2) In the Calories field, enter the energy value (number only).
-
-3) Click Add.
-
-4) To edit an entry, click the pencil icon next to it.
-
-5) To remove an entry, click the trash icon.
-
-6) Your total calories for the day will always appear at the bottom.
+- DOM manipulation: inserting labelled input fields dynamically with `insertAdjacentHTML`
+- Form submission handling with `preventDefault`
+- Regular expressions for input cleaning and validation
+- `querySelectorAll` with dynamic selectors to collect inputs per category
+- Accumulating values from a NodeList with a helper function
+- Conditional class toggling for visual feedback
 
 ## Tech Stack
-- HTML5 for structure
 
-- CSS3 for styling
+- JavaScript
+- HTML
+- CSS
 
-- Vanilla JavaScript (ES6+) for logic and localStorage integration
+## Project Structure
 
-## File Structure
-``bash
-calorie-counter/
-├── index.html      # Main landing page
-├── css/
-│   └── styles.css  # App styles
-├── js/
-│   └── script.js      # Core logic
-└── README.md       # Project documentation
-## Contributing
-1) Fork the repo
+```
+05-calorie-counter/
+├── index.html
+├── script.js
+├── styles.css
+└── README.md
+```
 
-2) Create a new branch:
-git checkout -b feature/<your-branch-name>
+## Example Code
 
-3) Commit your changes:
-git commit -m "Add awesome feature"
+```js
+function cleanInputString(str) {
+  return str.replace(/[+-\s]/g, "");
+}
 
-4) Push to the branch:
-git push -u origin feature/<your-branch-name>
+function isInvalidInput(str) {
+  return str.match(/\d+e\d+/i);
+}
 
-5) Open a Pull Request
+function addEntry() {
+  const container = document.querySelector(
+    `#${entryDropdown.value} .input-container`
+  );
+  const entryNumber =
+    container.querySelectorAll('input[type="text"]').length + 1;
+  container.insertAdjacentHTML(
+    "beforeend",
+    `<label>Entry ${entryNumber} Calories</label>
+     <input type="number" min="0" placeholder="Calories" />`
+  );
+}
+```
+
+## How It Works
+
+On form submission, the app collects all calorie inputs grouped by category. Each value is cleaned to strip whitespace and sign characters, then validated to reject scientific notation. Valid values are summed per category, exercise calories are subtracted from consumed totals, and the result is compared to the budget to determine a surplus or deficit.
+
+## Diagram
+
+```mermaid
+flowchart TD
+    A[User sets calorie budget] --> B[User adds entries per category]
+    B --> C[User clicks Calculate]
+    C --> D[Collect all number inputs by category]
+    D --> E[Clean and validate each input]
+    E --> F{Invalid input?}
+    F -- Yes --> G[Show error and stop]
+    F -- No --> H[Sum consumed calories]
+    H --> I[Subtract exercise calories]
+    I --> J[Compare total to budget]
+    J --> K[Display surplus or deficit]
+```
+
+## Screenshots
+
+![Screenshot](./screenshot.png)
+
+## Run Locally
+
+```bash
+git clone https://github.com/sadykovIsmail/Java-script.git
+cd Java-script/05-calorie-counter
+open index.html
+```

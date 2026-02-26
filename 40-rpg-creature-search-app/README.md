@@ -1,75 +1,94 @@
-# RPG Creature App
+# RPG Creature Search App
 
-A browser-based app to browse, filter, and generate fantasy RPG creatures. Perfect for game masters or players looking to populate their world with unique monsters.
+## Overview
+
+A web app that fetches a list of RPG creatures from an external API and lets the user search for a specific creature by name or ID. Matching creature stats including HP, attack, defence, height, weight, and type are displayed in the UI.
+
+Live demo: [https://sadykovismail.github.io/Java-script/40-rpg-creature-search-app/](https://sadykovismail.github.io/Java-script/40-rpg-creature-search-app/)
 
 ## Features
 
-- **Creature Cards**: Displays each creature’s name, image, type (Beast, Undead, Elemental, etc.), hit points, attack, and defense  
-- **Search & Filter**: Live search by name and filter by creature type or challenge rating  
-- **Random Generator**: Click **Generate Random** to add a brand-new creature with randomized stats  
-- **Detail View**: Click a card to flip it and reveal lore or special abilities  
-- **Responsive Layout**: Adapts seamlessly from mobile to desktop screens  
-- **Persistent Storage**: Your custom creatures are saved in `localStorage` so they persist across sessions  
+- Search for a creature by name (case-insensitive) or by ID number
+- Fetches full creature detail from the API once a match is found
+- Displays creature name, ID, weight, height, type, and stat values
+- Clears the previous result before each new search
+- Alerts the user if no creature is found for the given input
 
-## Demo
+## Concepts Practiced
 
-Open `index.html` in your browser or view the live demo:  
-<https://sadykovismail.github.io/Java-script/40-rpg-creature-search-app>
-
-![Screenshot of the RPG Creature App](./screenshot.png)
-
-## Installation
-
-_No build tools or external dependencies required!_
-
-1. Clone this repository:  
-   ```bash
-   git clone https://github.com/sadykovIsmail/Java-script/tree/main/40-rpg-creature-search-app
-Open index.html in any modern web browser.
-
-## Usage
-- Browse the Creature Cards grid on load.
- 
-- Use the Search input to filter creatures by name.
- 
-- Use the Type dropdown to narrow results by creature type.
- 
-- Click Generate Random to create a new creature with random - stats.
- 
-- Click any card to flip it and read detailed lore, - abilities, or weaknesses.
- 
-- To remove a creature, click the 🗑️ icon on its card.
- 
-- Your additions and edits are auto-saved; refresh to continue where you left off.
+- `async/await` with multiple sequential Fetch API calls
+- `Array.find()` with case-insensitive string comparison for search
+- DOM element mapping with `querySelectorAll` and ID-based lookup
+- Dynamic HTML generation for creature type badges
+- `window.addEventListener("DOMContentLoaded")` for safe DOM access
+- Error handling with `try/catch` and user alerts
 
 ## Tech Stack
-- HTML5 for semantic markup
 
-- CSS3 (Flexbox & Grid) for styling and responsive design
- 
-- Vanilla JavaScript (ES6+) for data handling, filtering, random generation, and localStorage integration
+- JavaScript
+- HTML
+- CSS
 
-## File Structure
+## Project Structure
 
-rpg-creature-app/
-├── index.html              # Main HTML page with creature grid
-├── css/
-│   └── styles.css          # App styles and responsive rules
-├── js/
-│   └── script.js           # Core logic: rendering, 
-|
-└── README.md               # Project documentation
+```
+40-rpg-creature-search-app/
+├── index.html
+├── script.js
+├── styles.css
+└── README.md
+```
 
-## Contributing
-1) Fork the repo
+## Example Code
 
-2) Create a new branch:
-git checkout -b feature/<your-branch-name>
+```js
+async function fetchData(url) {
+  const response = await fetch(url);
+  if (!response.ok) throw new Error("Fetch failed");
+  return response.json();
+}
 
-3) Commit your changes:
-git commit -m "Add awesome feature"
+async function onSearch() {
+  const query = searchInput.value.trim().toLowerCase();
+  const creatures = await fetchData(CREATURES_API_URL);
+  const found = creatures.find(
+    (c) => c.name.toLowerCase() === query || String(c.id) === query
+  );
+  if (!found) {
+    alert("Creature not found");
+    return;
+  }
+  const details = await fetchData(`${CREATURE_DETAIL_URL}/${found.id}`);
+  displayCreature(details);
+}
+```
 
-4) Push to the branch:
-git push -u origin feature/<your-branch-name>
+## How It Works
 
-5) Open a Pull Request
+`onSearch` first fetches the full creature list, then uses `Array.find()` to locate the entry matching the user's query by name or ID. If found, a second fetch retrieves the full detail object for that creature. The display function maps over the stat elements and populates each with the corresponding value from the response.
+
+## Diagram
+
+```mermaid
+flowchart TD
+    A[User enters name or ID and clicks Search] --> B[Fetch full creature list from API]
+    B --> C[Array.find: match by name or ID]
+    C --> D{Match found?}
+    D -- No --> E[Alert: Creature not found]
+    D -- Yes --> F[Fetch creature detail by ID]
+    F --> G[clearDisplay: reset all stat elements]
+    G --> H[displayCreature: populate name, stats, types]
+    H --> I[Render result in DOM]
+```
+
+## Screenshots
+
+![Screenshot](./screenshot.png)
+
+## Run Locally
+
+```bash
+git clone https://github.com/sadykovIsmail/Java-script.git
+cd Java-script/40-rpg-creature-search-app
+open index.html
+```

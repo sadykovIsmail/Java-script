@@ -1,71 +1,90 @@
 # Customer Complaint Form
 
-A web-based form to submit and validate customer complaints. Uses regex for client-side validation and provides instant feedback.
+## Overview
+
+A multi-field web form with real-time client-side validation. Each field is validated against a specific rule as the user interacts with it, with visual feedback provided by toggling the field border colour between red and green. The form can only be submitted when all fields pass validation.
+
+Live demo: [https://sadykovismail.github.io/Java-script/24-customer-complaint-form/](https://sadykovismail.github.io/Java-script/24-customer-complaint-form/)
 
 ## Features
 
-- **Name Validation**: Ensures at least two alphabetic words  
-- **Email Validation**: Checks proper email format with regex  
-- **Phone Number Validation**: Supports formats like `(123) 456-7890`, `123-456-7890`, `+1 123 456 7890`  
-- **Complaint Message**: Requires a minimum length and displays character count  
-- **Live Feedback**: Highlights invalid fields and shows error messages in real time  
-- **Reset & Clear**: Clear the form with one click  
-- **Responsive Design**: Mobile- and desktop-friendly layout
+- Validates name, email, order number, product code, and return reason fields
+- Real-time border colour feedback (red for invalid, green for valid)
+- Email validated using the native `checkValidity()` method
+- Order number and product code validated against specific regex patterns
+- Return reason checkbox toggles additional conditional validation
+- Form submission blocked until all active validations pass
 
-## Demo
+## Concepts Practiced
 
-Open `index.html` in your browser or view the live demo:  
-<https://sadykovismail.github.io/Java-script/24-customer-complaint-form/>
-
-![Screenshot of the Customer Complaint Form](./screenshot.png)
-
-## Installation
-
-_No build tools or external dependencies required!_
-
-1. Clone this repository:  
-   ```bash
-   git clone https://github.com/sadykovIsmail/Java-script/tree/main/24-customer-complaint-form
-Open index.html in any modern web browser.
-
-## Usage
-- Fill in Name, Email, Phone Number, and Complaint Message.
-
-- As you type, invalid input fields will be highlighted with red borders and error text.
-
-- Character count updates below the Complaint Message field.
-
-- Click Submit to see a success alert if all fields are valid.
-
-- Click Reset to clear all fields and error messages.
+- Regular expressions for structured field formats
+- `email.checkValidity()` for native browser email validation
+- Object literal to accumulate validation results per field
+- `toggleBorderColor` helper for consistent visual feedback
+- Event listeners on individual fields for real-time validation
+- Conditional validation logic based on checkbox state
 
 ## Tech Stack
-- HTML5 for structure
 
-- CSS3 for styling and responsive layout
+- JavaScript
+- HTML
+- CSS
 
-- Vanilla JavaScript (ES6+) for regex-based validation and DOM manipulation
+## Project Structure
 
-## File Structure
+```
+24-customer-complaint-form/
+├── index.html
+├── script.js
+├── styles.css
+└── README.md
+```
 
-customer-complaint-form/
-├── index.html           # Main HTML page with embedded form
-├── css/
-│   └── styles.css       # Form styles and layout
-├── js/
-│   └── app.js           # Validation logic using regex
-└── README.md            # Project documentation
+## Example Code
 
-## Contributing
-1) Fork the repo
+```js
+function toggleBorderColor(element, isValid) {
+  element.style.borderColor = isValid ? "green" : "red";
+}
 
-2) Create a new branch:
-git checkout -b feature/<your-branch-name>
+function validateForm() {
+  const results = {};
+  results.name = /^[A-Za-z]+ [A-Za-z]+/.test(nameInput.value);
+  results.email = emailInput.checkValidity();
+  results.orderNumber = /^[0-9]{6}$/.test(orderInput.value);
+  return results;
+}
 
-3) Commit your changes:
-git commit -m "Add awesome feature"
+function isValid(results) {
+  return Object.values(results).every(Boolean);
+}
+```
 
-4) Push to the branch:
-git push -u origin feature/<your-branch-name>
+## How It Works
 
-5) Open a Pull Request
+Each field has an event listener that calls `validateForm` and updates border colours on every change. The `validateForm` function returns an object mapping field names to boolean validation results. When the submit button is clicked, `isValid` checks that every value in the results object is `true` before allowing submission.
+
+## Diagram
+
+```mermaid
+flowchart TD
+    A[User types in a field] --> B[validateForm called]
+    B --> C[Test each field against its rule]
+    C --> D[Toggle border colour for each field]
+    D --> E[User clicks Submit]
+    E --> F{isValid: all fields pass?}
+    F -- No --> G[Show error feedback, block submission]
+    F -- Yes --> H[Form submitted successfully]
+```
+
+## Screenshots
+
+![Screenshot](./screenshot.png)
+
+## Run Locally
+
+```bash
+git clone https://github.com/sadykovIsmail/Java-script.git
+cd Java-script/24-customer-complaint-form
+open index.html
+```

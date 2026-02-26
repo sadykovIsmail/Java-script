@@ -1,84 +1,96 @@
-# Cash Register App
+# Cash Register
 
-A web-based cash register simulator for small shops or point-of-sale demos. Ring up items, calculate totals (with tax), accept payment, and show change due—all in your browser.
+## Overview
+
+A JavaScript program that simulates a cash register. Given an item price, the amount of cash tendered, and the current cash drawer contents, it calculates the exact change to return using a greedy algorithm that works from the largest denomination downward.
+
+Live demo: [https://sadykovismail.github.io/Java-script/39-cash-register/](https://sadykovismail.github.io/Java-script/39-cash-register/)
 
 ## Features
 
-- **Add Item**: Enter item name, price, and quantity to ring it up  
-- **Item List**: Displays all current line items with name, unit price, quantity, and line total  
-- **Edit & Remove**: Update quantity or remove any item from the register  
-- **Subtotal & Tax**: Calculates subtotal and applies a configurable tax rate  
-- **Total Due**: Shows the grand total (subtotal + tax)  
-- **Payment & Change**: Enter payment amount and instantly see change due  
-- **Clear Register**: Reset all items and calculations with one click  
-- **Responsive Design**: Optimized for desktop and tablet POS layouts  
+- Calculates exact change using a greedy denomination algorithm
+- Returns change from largest to smallest denomination
+- Reports three possible outcomes:
+  - `OPEN`: change returned with the breakdown
+  - `CLOSED`: the drawer has exactly the right amount and is emptied
+  - `INSUFFICIENT_FUNDS`: not enough change in the drawer
+- Handles floating-point arithmetic issues with `toFixed`
 
-## Demo
+## Concepts Practiced
 
-Open `index.html` in your browser or view the live demo:  
-<https://sadykovismail.github.io/Java-script/39-cash-register/>
-
-![Screenshot of the Cash Register App](./screenshot.png)
-
-## Installation
-
-_No dependencies or build tools required!_
-
-1. Clone this repository:  
-   ```bash
-   git clone https://github.com/sadykovIsmail/Java-script/tree/main/39-cash-register
-Open index.html in any modern web browser.
-
-## Usage
-- In the Add Item form, enter:
- 
-- Name of the product
- 
-- Price per unit (e.g. 4.99)
- 
-- Quantity (e.g. 2)
- 
-- Click Add to append the line item to the list.
- 
-- Adjust quantities directly in the list or click the 🗑️ - icon to remove an item.
- 
-- The Subtotal and Tax (default 8.25%) update automatically.
- 
-- View the Total Due at the bottom.
- 
-- In the Payment field, type the amount received and click  Process Payment.
- 
-- See the Change Due displayed immediately.
-
-- Click Clear Register to reset everything for the next customer.
+- Greedy algorithm: iterate denominations from largest to smallest
+- Arrays of denomination objects with name and unit value (in cents)
+- `Array.reduce()` to sum the total cash in the drawer
+- Floating-point precision management with `toFixed` and `parseFloat`
+- Conditional logic for the three output states
+- DOM manipulation to display the result
 
 ## Tech Stack
-- HTML5 for structure
 
-- CSS3 for styling and responsive layout
- 
-- Vanilla JavaScript (ES6+) for register logic, tax calculations, and DOM manipulation
+- JavaScript
+- HTML
+- CSS
 
-## File Structure
+## Project Structure
 
-cash-register-app/
-├── index.html           # Main HTML page
-├── css/
-│   └── styles.css       # App styles
-├── js/
-│   └── script.js        # Register logic & event handlers
-└── README.md            # Project documentation
+```
+39-cash-register/
+├── index.html
+├── script.js
+├── styles.css
+└── README.md
+```
 
-## Contributing
-1) Fork the repo
+## Example Code
 
-2) Create a new branch:
-git checkout -b feature/<your-branch-name>
+```js
+const denominations = [
+  { name: "ONE HUNDRED", val: 10000 },
+  { name: "TWENTY", val: 2000 },
+  { name: "TEN", val: 1000 },
+  { name: "FIVE", val: 500 },
+  { name: "ONE", val: 100 },
+  { name: "QUARTER", val: 25 },
+  { name: "DIME", val: 10 },
+  { name: "NICKEL", val: 5 },
+  { name: "PENNY", val: 1 },
+];
 
-3) Commit your changes:
-git commit -m "Add awesome feature"
+function checkCashRegister(price, cash, cid) {
+  let changeDue = Math.round((cash - price) * 100);
+  // Greedy: iterate denominations from largest to smallest
+}
+```
 
-4) Push to the branch:
-git push -u origin feature/<your-branch-name>
+## How It Works
 
-5) Open a Pull Request
+All monetary values are converted to integer cents to avoid floating-point errors. The greedy loop processes denominations from highest to lowest: for each denomination, it takes as many units as possible without exceeding the remaining change and without depleting the drawer for that denomination. If all change is accounted for, the status is `OPEN` (or `CLOSED` if the drawer is now empty). If any change remains after all denominations are exhausted, the status is `INSUFFICIENT_FUNDS`.
+
+## Diagram
+
+```mermaid
+flowchart TD
+    A[Calculate change due in cents] --> B[Loop denominations from largest to smallest]
+    B --> C{Denomination fits in remaining change and drawer has it?}
+    C -- Yes --> D[Take as many units as possible]
+    D --> E[Reduce remaining change and drawer amount]
+    E --> B
+    C -- No --> B
+    B --> F{Remaining change equals 0?}
+    F -- No --> G[Status: INSUFFICIENT_FUNDS]
+    F -- Yes --> H{Drawer now empty?}
+    H -- Yes --> I[Status: CLOSED]
+    H -- No --> J[Status: OPEN with change breakdown]
+```
+
+## Screenshots
+
+![Screenshot](./screenshot.png)
+
+## Run Locally
+
+```bash
+git clone https://github.com/sadykovIsmail/Java-script.git
+cd Java-script/39-cash-register
+open index.html
+```

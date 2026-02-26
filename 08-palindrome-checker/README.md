@@ -1,57 +1,86 @@
 # Palindrome Checker
 
-A simple web-based tool to check if a given string is a palindrome. Enter text and instantly see whether it reads the same forwards and backwards.
+## Overview
+
+A browser-based tool that checks whether a given string is a palindrome. Before testing, the input is cleaned of all non-alphanumeric characters and converted to lowercase so that punctuation, spaces, and capitalisation do not affect the result.
+
+Live demo: [https://sadykovismail.github.io/Java-script/08-palindrome-checker/](https://sadykovismail.github.io/Java-script/08-palindrome-checker/)
 
 ## Features
 
-- **Live Check**: Enter any text and click **Check** to see if it’s a palindrome  
-- **Case-Insensitive**: Ignores letter casing (e.g. “Madam” is detected as a palindrome)  
-- **Whitespace & Punctuation Handling**: Strips spaces and common punctuation for accurate results  
-- **Inline Styling & Logic**: All HTML, CSS, and JavaScript combined in a single `index.html` for easy portability  
+- Accepts any text input from the user
+- Strips non-alphanumeric characters and normalises casing before checking
+- Displays a clear result message indicating whether the input is or is not a palindrome
+- Handles edge cases such as empty input with a validation message
+- All markup, styling, and logic contained in a single `index.html` file
 
-## Demo
-https://sadykovismail.github.io/Java-script/08-palindrome-checker/
-Open `index.html` in your browser to try it out.
+## Concepts Practiced
 
-![Screenshot of the Palindrome Checker](./screenshot.png)
+- Regular expressions for input cleaning: removing non-alphanumeric characters
+- String methods: `toLowerCase`, `split`, `reverse`, `join`
+- Strict equality comparison of the cleaned string and its reverse
+- DOM manipulation to display result messages
+- Event listeners on a button click
 
-## Installation
+## Tech Stack
 
-_No build or external dependencies required!_
+- JavaScript
+- HTML
 
-1. Clone this repo:  
-   ```bash
-   git clone https://github.com/sadykovIsmail/Java-script/tree/main/08-palindrome-checker
-Open index.html in any modern browser.
+## Project Structure
 
-## Usage
-- Type or paste your text into the input field.
+```
+08-palindrome-checker/
+└── index.html
+```
 
-- Click the Check button.
+## Example Code
 
-- View the result message (“✅ It’s a palindrome!” or “❌ Not a palindrome.”).
+```js
+function isPalindrome(str) {
+  const cleaned = str.toLowerCase().replace(/[^a-z0-9]/g, "");
+  const reversed = cleaned.split("").reverse().join("");
+  return cleaned === reversed;
+}
 
-- To try another text, simply edit the input and click Check again.
+checkBtn.addEventListener("click", () => {
+  const input = textInput.value;
+  if (!input) {
+    result.textContent = "Please input a value";
+    return;
+  }
+  result.textContent = isPalindrome(input)
+    ? `${input} is a palindrome`
+    : `${input} is not a palindrome`;
+});
+```
 
-- Tech Stack
-HTML5 with inline CSS for styling
+## How It Works
 
-- Vanilla JavaScript embedded in index.html for palindrome logic
+The input string is first converted to lowercase, then all characters that are not letters or digits are removed using a regex replacement. The cleaned string is split into an array of characters, reversed, and rejoined into a string. If the cleaned string equals its reverse, it is a palindrome.
 
-## File Structure
-palindrome-checker/
-└── index.html    # All markup, styling, and script in one file
+## Diagram
 
-## Contributing
-1) Fork the repo
+```mermaid
+flowchart TD
+    A[User enters text and clicks Check] --> B[toLowerCase on input]
+    B --> C[Remove non-alphanumeric characters with regex]
+    C --> D[Split into character array]
+    D --> E[Reverse array]
+    E --> F[Join back to string]
+    F --> G{cleaned equals reversed?}
+    G -- Yes --> H[Display: is a palindrome]
+    G -- No --> I[Display: is not a palindrome]
+```
 
-2) Create a new branch:
-git checkout -b feature/<your-branch-name>
+## Screenshots
 
-3) Commit your changes:
-git commit -m "Add awesome feature"
+![Screenshot](./screenshot.png)
 
-4) Push to the branch:
-git push -u origin feature/<your-branch-name>
+## Run Locally
 
-5) Open a Pull Request
+```bash
+git clone https://github.com/sadykovIsmail/Java-script.git
+cd Java-script/08-palindrome-checker
+open index.html
+```

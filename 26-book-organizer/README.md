@@ -1,76 +1,92 @@
 # Book Organizer
 
-A web app to help you catalog, search, and manage your personal library. Quickly add books, view your collection, and keep track of read/unread status.
+## Overview
+
+A web app for managing a personal book collection. Only books published after 1950 are displayed. The user can search by title, and sort the visible list by newest or oldest publication year. All rendering is done dynamically from a JavaScript data array.
+
+Live demo: [https://sadykovismail.github.io/Java-script/26-book-organizer/](https://sadykovismail.github.io/Java-script/26-book-organizer/)
 
 ## Features
 
-- **Add Book**: Enter title, author, genre, and year to add a new book  
-- **List View**: Displays all books in a table or card layout  
-- **Search & Filter**: Search by title or author; filter by genre or read/unread status  
-- **Edit & Remove**: Update book details or delete entries at any time  
-- **Read Status Toggle**: Mark books as “Read” or “Unread” with one click  
-- **Persistent Storage**: Saves your collection in `localStorage` so it persists across sessions  
-- **Responsive Design**: Works on desktop and mobile browsers  
+- Displays only books published after 1950, filtered at render time
+- Search by title with real-time filtering
+- Sort books by newest or oldest release year
+- Books rendered as list items appended to the DOM
+- No external libraries or backend required
 
-## Demo
+## Concepts Practiced
 
-Open `index.html` in your browser or view the live demo:  
-<https://sadykovismail.github.io/Java-script/26-book-organizer/>
-
-![Screenshot of the Book Organizer app](./screenshot.png)
-
-## Installation
-
-_No build tools or external dependencies required!_
-
-1. Clone this repository:  
-   ```bash
-   git clone https://github.com/sadykovIsmail/Java-script/tree/main/26-book-organizer
-Open index.html in any modern web browser.
-
-## Usage
-- Fill out the Add Book form with the book’s Title, Author, Genre, and Year.
-
-- Click Add to save the book to your collection.
-
-- Use the Search bar to find books by Title or Author.
-
-- Use the Genre dropdown and Read/Unread checkbox to filter your view.
-
-- Click the ✏️ icon next to a book to edit its details.
-
-- Click the 🗑️ icon to remove a book.
-
-- Toggle the Read checkbox on each entry to mark it as read or unread.
+- `Array.filter()` for year-based and search-based filtering
+- `Array.sort()` with a comparison function for ascending and descending order
+- `document.createElement` and `appendChild` for DOM node construction
+- `input` event listener for real-time search
+- String `toLowerCase()` and `includes()` for case-insensitive search matching
+- Clearing and re-rendering the list on each filter or sort change
 
 ## Tech Stack
-- HTML5 for structure
 
-- CSS3 for styling and responsive layout
+- JavaScript
+- HTML
+- CSS
 
-- Vanilla JavaScript (ES6+) for application logic and localStorage integration
+## Project Structure
 
-## File Structure
+```
+26-book-organizer/
+├── index.html
+├── script.js
+├── styles.css
+└── README.md
+```
 
-book-organizer/
-├── index.html           # Main HTML page
-├── css/
-│   └── style.css       # App styles
-├── js/
-│   └── script.js       # Core logic: add/edit/remov search/
-|
-└── README.md            # Project documentation
+## Example Code
 
-## Contributing
-1) Fork the repo
+```js
+function displayBooks(books) {
+  bookList.innerHTML = "";
+  books
+    .filter((book) => book.year > 1950)
+    .forEach(({ title, author, year }) => {
+      const li = document.createElement("li");
+      li.textContent = `${title} — ${author} (${year})`;
+      bookList.appendChild(li);
+    });
+}
 
-2) Create a new branch:
-git checkout -b feature/<your-branch-name>
+function sortBooks(order) {
+  const sorted = [...filteredBooks].sort((a, b) =>
+    order === "newest" ? b.year - a.year : a.year - b.year
+  );
+  displayBooks(sorted);
+}
+```
 
-3) Commit your changes:
-git commit -m "Add awesome feature"
+## How It Works
 
-4) Push to the branch:
-git push -u origin feature/<your-branch-name>
+`displayBooks` receives an array, filters it to books after 1950, and renders each one as a list item. When the search input changes, the books array is filtered by whether the title includes the search term (case-insensitive). When a sort button is clicked, the current filtered set is sorted by year and passed back to `displayBooks`.
 
-5) Open a Pull Request
+## Diagram
+
+```mermaid
+flowchart TD
+    A[Page loads] --> B[Filter books: year greater than 1950]
+    B --> C[Render book list to DOM]
+    C --> D[User types in search box]
+    D --> E[Filter by title includes search term]
+    E --> C
+    C --> F[User clicks sort button]
+    F --> G[Sort filtered books by year]
+    G --> C
+```
+
+## Screenshots
+
+![Screenshot](./screenshot.png)
+
+## Run Locally
+
+```bash
+git clone https://github.com/sadykovIsmail/Java-script.git
+cd Java-script/26-book-organizer
+open index.html
+```

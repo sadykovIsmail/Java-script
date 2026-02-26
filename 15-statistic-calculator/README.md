@@ -1,84 +1,96 @@
-# Statistic Calculator
+# Statistics Calculator
 
-A lightweight web app to compute common statistical measures from a dataset. Enter your numbers and instantly see mean, median, mode, range, variance, and standard deviation.
+## Overview
+
+A web app that computes six common statistical measures from a user-supplied list of numbers: mean, median, mode, range, variance, and standard deviation. Results update when the user submits the input.
+
+Live demo: [https://sadykovismail.github.io/Java-script/15-statistic-calculator/](https://sadykovismail.github.io/Java-script/15-statistic-calculator/)
 
 ## Features
 
-- **Data Input**: Enter a comma- or space-separated list of numbers  
-- **Mean**: Calculates the arithmetic average  
-- **Median**: Finds the middle value in the sorted list  
-- **Mode**: Identifies the most frequently occurring number(s)  
-- **Range**: Computes the difference between max and min values  
-- **Variance**: Measures how spread out the numbers are  
-- **Standard Deviation**: Calculates the square root of the variance  
-- **Clear & Reset**: One-click button to clear input and all outputs  
-- **Input Validation**: Alerts if input is empty or contains invalid entries  
-- **Responsive Design**: Works seamlessly on desktop and mobile  
+- Accepts a comma-separated list of numbers
+- Calculates mean, median, mode, range, variance, and standard deviation
+- Displays all six results simultaneously
+- Input validation warns if the field is empty
 
-## Demo
+## Concepts Practiced
 
-Open `index.html` in your browser or view the live demo:  
-<https://sadykovismail.github.io/Java-script/15-statistic-calculator/>
-
-![Screenshot of the Statistic Calculator app](./screenshot.png)
-
-## Installation
-
-_No build tools or external dependencies required!_
-
-1. Clone this repository:  
-   ```bash
-   git clone https://github.com/sadykovIsmail/Java-script/tree/main/15-statistic-calculator
-Open index.html in any modern web browser.
-
-## Usage
-- In the Data Input field, type your numbers (e.g. 4, 8, 15, 16, 23, 42).
-
-- Click Calculate (or press Enter).
-
-- View each statistic in the Results section:
-
-- Mean
-
-- Median
-
-- Mode
-
-- Range
-
-- Variance
-
-- Standard Deviation
-
-- Click Clear to reset the form and results.
+- `Array.reduce()` for summation and frequency counting
+- `Array.toSorted()` or `Array.sort()` with a comparator for ascending order
+- Object as a frequency map to count occurrences for mode
+- `Set` to identify unique values
+- Mathematical operations: square root (`Math.sqrt`), exponentiation (`**`)
+- `Array.filter()` and `Array.map()` for data transformation
 
 ## Tech Stack
-- HTML5 for markup
 
-- CSS3 for styling and responsive layout
+- JavaScript
+- HTML
+- CSS
 
-- Vanilla JavaScript (ES6+) for calculation logic and DOM manipulation
+## Project Structure
 
-## File Structure
+```
+15-statistic-calculator/
+├── index.html
+├── script.js
+├── styles.css
+└── README.md
+```
 
-statistic-calculator/
-├── index.html           # Main HTML page
-├── css/
-│   └── styles.css       # App styles
-├── js/
-│   └── script.js           # Calculation logic and UI handlers
-└── README.md            # Project documentation
+## Example Code
 
-## Contributing
-1) Fork the repo
+```js
+function getMean(array) {
+  return array.reduce((sum, val) => sum + val, 0) / array.length;
+}
 
-2) Create a new branch:
-git checkout -b feature/<your-branch-name>
+function getMedian(array) {
+  const sorted = [...array].sort((a, b) => a - b);
+  const mid = Math.floor(sorted.length / 2);
+  return sorted.length % 2 !== 0
+    ? sorted[mid]
+    : (sorted[mid - 1] + sorted[mid]) / 2;
+}
 
-3) Commit your changes:
-git commit -m "Add awesome feature"
+function getMode(array) {
+  const freq = {};
+  array.forEach((n) => (freq[n] = (freq[n] || 0) + 1));
+  const max = Math.max(...Object.values(freq));
+  return Object.keys(freq).filter((k) => freq[k] === max).join(", ");
+}
+```
 
-4) Push to the branch:
-git push -u origin feature/<your-branch-name>
+## How It Works
 
-5) Open a Pull Request
+The input string is split and parsed into a numeric array. Each statistical function receives the array and returns its result. Variance is computed as the mean of squared differences from the mean; standard deviation is its square root. All results are displayed in the DOM simultaneously after calculation.
+
+## Diagram
+
+```mermaid
+flowchart TD
+    A[User enters numbers and submits] --> B[Parse input string to numeric array]
+    B --> C[getMean: sum divided by count]
+    B --> D[getMedian: sort and find middle value]
+    B --> E[getMode: frequency count, find max]
+    B --> F[getRange: max minus min]
+    B --> G[getVariance: mean of squared differences]
+    G --> H[getStdDev: square root of variance]
+    C --> I[Display all results in DOM]
+    D --> I
+    E --> I
+    F --> I
+    H --> I
+```
+
+## Screenshots
+
+![Screenshot](./screenshot.png)
+
+## Run Locally
+
+```bash
+git clone https://github.com/sadykovIsmail/Java-script.git
+cd Java-script/15-statistic-calculator
+open index.html
+```

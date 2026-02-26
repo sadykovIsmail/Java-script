@@ -1,68 +1,88 @@
 # Telephone Validator
 
-A simple web app to validate telephone numbers against common formatting rules. Enter any phone number and instantly see if it’s valid.
+## Overview
+
+A web app that validates whether a given string is a valid US telephone number. It checks the input against multiple accepted formats using regular expressions and displays a clear valid or invalid result.
+
+Live demo: [https://sadykovismail.github.io/Java-script/17-telephone-validator/](https://sadykovismail.github.io/Java-script/17-telephone-validator/)
 
 ## Features
 
-- **Phone Number Input**: Type or paste any phone number  
-- **Format Validation**: Checks against regex for various formats (e.g. `(123) 456-7890`, `123-456-7890`, `+1 123 456 7890`)  
-- **Live Feedback**: Displays “Valid” or “Invalid” with color-coded text  
-- **Error Messages**: Highlights specific issues (wrong length, invalid characters, missing area code)  
-- **Clear & Reset**: One-click button to clear input and result  
-- **Responsive Design**: Works on desktop and mobile browsers  
+- Validates US phone numbers against seven accepted formats
+- Accepts formats with and without the country code `1`
+- Handles parenthesised area codes, hyphen-separated numbers, and space-separated numbers
+- Displays the result as "Valid US number: ..." or "Invalid US number: ..."
+- Input can be cleared and results removed with a dedicated button
 
-## Demo
+## Concepts Practiced
 
-Open `index.html` in your browser or view the live demo:  
-<https://sadykovismail.github.io/Java-script/17-telephone-validator/>
-
-![Screenshot of the Telephone Validator app](./screenshot.png)
-
-## Installation
-
-_No build tools or external dependencies required!_
-
-1. Clone this repository:  
-   ```bash
-   git clone https://github.com/sadykovIsmail/Java-script/tree/main/17-telephone-validator
-Open index.html in any modern web browser.
-
-## Usage
-- In the Phone Number field, enter the number you want to validate.
-
-- Click the Validate button (or press Enter).
-
-- See the validation result (“✅ Valid” or “❌ Invalid”) and any error details.
-
-- Click Clear to reset the input and result.
+- Regular expressions with anchors (`^`, `$`) for full-string matching
+- Regex groups and optional patterns for the country code prefix
+- Multiple regex conditions tested in a single validation function
+- DOM manipulation to display and clear result messages
+- Event listeners on button click
 
 ## Tech Stack
-HTML5 for structure
 
-CSS3 for styling and responsive design
+- JavaScript
+- HTML
+- CSS
 
-Vanilla JavaScript (ES6+) for validation logic and DOM updates
+## Project Structure
 
-## File Structure
+```
+17-telephone-validator/
+├── index.html
+├── script.js
+├── styles.css
+└── README.md
+```
 
-telephone-validator/
-├── index.html           # Main HTML page
-├── css/
-│   └── styles.css       # App styles
-├── js/
-│   └── script.js           # Validation logic and UI handlers
-└── README.md            # Project documentation
+## Example Code
 
-## Contributing
-1) Fork the repo
+```js
+function telephoneCheck(str) {
+  const validPatterns = [
+    /^1\s\d{3}-\d{3}-\d{4}$/,
+    /^1\s\(\d{3}\)\s\d{3}-\d{4}$/,
+    /^\d{10}$/,
+    /^\(\d{3}\)\s\d{3}-\d{4}$/,
+    /^\d{3}-\d{3}-\d{4}$/,
+    /^1\d{10}$/,
+    /^\(\d{3}\)\d{3}-\d{4}$/,
+  ];
+  return validPatterns.some((pattern) => pattern.test(str));
+}
+```
 
-2) Create a new branch:
-git checkout -b feature/<your-branch-name>
+## How It Works
 
-3) Commit your changes:
-git commit -m "Add awesome feature"
+An array of regex patterns covers the accepted US phone number formats. `Array.some()` tests the input against each pattern and returns `true` on the first match. If no pattern matches, the number is considered invalid. The result is then formatted into a message and displayed in the DOM.
 
-4) Push to the branch:
-git push -u origin feature/<your-branch-name>
+## Diagram
 
-5) Open a Pull Request
+```mermaid
+flowchart TD
+    A[User enters phone number and clicks Check] --> B[telephoneCheck called with input]
+    B --> C[Test against pattern 1]
+    C --> D{Match?}
+    D -- Yes --> E[Return true: Valid US number]
+    D -- No --> F[Test next pattern]
+    F --> D
+    F --> G[All patterns exhausted]
+    G --> H[Return false: Invalid US number]
+    E --> I[Display result in DOM]
+    H --> I
+```
+
+## Screenshots
+
+![Screenshot](./screenshot.png)
+
+## Run Locally
+
+```bash
+git clone https://github.com/sadykovIsmail/Java-script.git
+cd Java-script/17-telephone-validator
+open index.html
+```

@@ -1,73 +1,91 @@
 # Weather App
 
-A responsive web app to fetch and display current weather (and optional forecast) for any city. Powered by the FreeCodeCamp weather proxy API.
+## Overview
+
+A browser-based weather app that fetches and displays current weather data for a user-supplied city name. The app uses `async/await` with the Fetch API and handles network errors and missing data with appropriate user feedback.
+
+Live demo: [https://sadykovismail.github.io/Java-script/38-weather-app/](https://sadykovismail.github.io/Java-script/38-weather-app/)
 
 ## Features
 
-- **City Search**: Enter or select a city to get its weather  
-- **Current Conditions**: Displays temperature, weather description, icon, humidity, and wind speed  
-- **5-Day Forecast**: View a simple multi-day forecast with high/low temps and icons  
-- **Error Handling**: Friendly message if city not found or network fails  
-- **Loading State**: Spinner while fetching data  
-- **Responsive Design**: Adapts for mobile, tablet, and desktop  
+- Enter a city name to fetch current weather conditions
+- Displays temperature, weather description, humidity, and wind speed
+- Shows a weather icon corresponding to the current conditions
+- Displays an error message if the city is not found or the request fails
+- Clean, minimal UI with a button click trigger
 
-## Demo
+## Concepts Practiced
 
-Open `index.html` in your browser or view the live demo:  
-<https://sadykovismail.github.io/Java-script/38-weather-app/>
+- `async/await` for asynchronous Fetch API calls
+- `try/catch` for error handling around network requests
+- Nullish coalescing operator (`??`) for fallback values
+- Optional chaining (`?.`) for safely accessing nested response properties
+- DOM text content and `src` attribute updates
+- Event listener on button click
 
-![Screenshot of the Weather App](./screenshot.png)
+## Tech Stack
 
-## Installation
+- JavaScript
+- HTML
+- CSS
 
-_No build tools or external dependencies required!_
+## Project Structure
 
-1. Clone this repository:  
-   ```bash
-   git clone https://github.com/sadykovIsmail/Java-script/tree/main/38-weather-app
-Open index.html in any modern web browser.
+```
+38-weather-app/
+├── index.html
+├── script.js
+├── styles.css
+└── README.md
+```
 
-## Usage
-- In the City input field, type the city name (e.g. London or New York).
+## Example Code
 
-- Click Get Weather or press Enter.
- 
-- View the Current Weather section for temperature, - description, humidity, and wind.
- 
-- Scroll to the Forecast section to see the next 5 days’ - temps and icons.
- 
-- If an error occurs, an alert or error panel will appear—try - a different city or check your connection.
- 
- ## Tech Stack
-- HTML5 for markup
- 
-- CSS3 for styling and responsive layout
- 
-- Vanilla JavaScript (ES6+) for Fetch API calls and DOM - updates
- 
-- FreeCodeCamp Weather Proxy (https://weather-proxy.freecodecamp.rocks/api/city/) for data
+```js
+async function getWeather(city) {
+  const response = await fetch(
+    `https://weather-proxy.freecodecamp.rocks/api/city/${city}`
+  );
+  if (!response.ok) throw new Error("City not found");
+  return response.json();
+}
 
-## File Structure
+async function showWeather(city) {
+  try {
+    const data = await getWeather(city);
+    temperatureEl.textContent = `${data.main?.temp ?? "N/A"}°C`;
+    descriptionEl.textContent = data.weather?.[0]?.description ?? "N/A";
+    weatherIcon.src = `https://openweathermap.org/img/wn/${data.weather?.[0]?.icon}.png`;
+  } catch (err) {
+    errorEl.textContent = err.message;
+  }
+}
+```
 
-weather-app/
-├── index.html            # Main HTML page with form & display panels
-├── css/
-│   └── styles.css        # App styles and responsive rules
-├── js/
-│   └── script.js        # Fetch logic, error handling & UI
-|
-└── README.md             # Project documentation
+## How It Works
 
-## Contributing
-1) Fork the repo
+`getWeather` makes an async fetch call to the freeCodeCamp weather proxy and throws an error if the response is not OK. `showWeather` awaits the result and populates the DOM with the relevant fields. Optional chaining and nullish coalescing ensure the UI degrades gracefully if any field is absent from the API response.
 
-2) Create a new branch:
-git checkout -b feature/<your-branch-name>
+## Diagram
 
-3) Commit your changes:
-git commit -m "Add awesome feature"
+```mermaid
+flowchart TD
+    A[User enters city and clicks Get Weather] --> B[getWeather: async fetch to proxy API]
+    B --> C{Response OK?}
+    C -- No --> D[Throw Error: City not found]
+    C -- Yes --> E[Parse JSON response]
+    E --> F[Update temperature, description, icon in DOM]
+    D --> G[catch: display error message in DOM]
+```
 
-4) Push to the branch:
-git push -u origin feature/<your-branch-name>
+## Screenshots
 
-5) Open a Pull Request
+![Screenshot](./screenshot.png)
+
+## Run Locally
+
+```bash
+git clone https://github.com/sadykovIsmail/Java-script.git
+cd Java-script/38-weather-app
+open index.html
+```

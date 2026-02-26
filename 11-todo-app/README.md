@@ -1,72 +1,93 @@
 # Todo App
 
-A clean, responsive web application to manage your daily tasks. Add, complete, edit, and remove to-dos—all in your browser.
+## Overview
+
+A task management web app that allows users to create, edit, and delete todo items, each with a title, due date, and description. All tasks are saved to `localStorage` so the list persists across page refreshes.
+
+Live demo: [https://sadykovismail.github.io/Java-script/11-todo-app/](https://sadykovismail.github.io/Java-script/11-todo-app/)
 
 ## Features
 
-- **Add Task**: Enter a new task and click **Add** to append it to your list  
-- **Mark Complete**: Click the checkbox next to a task to mark it as done (strikethrough style)  
-- **Edit Task**: Click the ✏️ icon to update task text in place  
-- **Delete Task**: Click the 🗑️ icon to remove any task  
-- **Persistent Storage**: All tasks are saved in `localStorage` so they persist on refresh  
-- **Clear All**: One-click button to clear the entire list  
+- Add new tasks with a title, due date, and description
+- Edit existing tasks in place
+- Delete individual tasks
+- All data persisted in `localStorage` using JSON serialisation
+- Tasks list renders automatically on page load from stored data
 
-## Demo
+## Concepts Practiced
 
-Open `index.html` in your browser or view the live demo:  
-<https://sadykovismail.github.io/Java-script/11-todo-app/>
-
-![Screenshot of the Todo App](./screenshot.png)
-
-## Installation
-
-_No build tools or external dependencies required!_
-
-1. Clone this repository:  
-   ```bash
-   git clone https://github.com/sadykovIsmail/Java-script/tree/main/11-todo-app
-Open index.html in any modern web browser.
-
-## Usage
-- Type your task into the New Task input field.
-
-- Click Add (or press Enter) to add it to your list.
-
-- Toggle the checkbox to mark tasks as complete or incomplete.
-
-- Click the ✏️ icon to edit a task, then save.
-
-- Click the 🗑️ icon to delete a task.
-
-- Use Clear All to remove every task at once.
+- `localStorage` for client-side data persistence
+- `JSON.stringify` and `JSON.parse` for serialising and deserialising data
+- Array methods: `findIndex`, `splice`, and `unshift` for CRUD operations
+- Dynamic DOM rendering: generating task cards from an array of objects
+- Event delegation and button click handling
+- Unique ID generation for task identification
 
 ## Tech Stack
-- HTML5 for structure
 
-- CSS3 for styling and responsive design
+- JavaScript
+- HTML
+- CSS
 
-V- anilla JavaScript (ES6+) for task management and localStorage integration
+## Project Structure
 
-## File Structure
+```
+11-todo-app/
+├── index.html
+├── script.js
+├── styles.css
+└── README.md
+```
 
-todo-app/
-├── index.html           # Main HTML page
-├── css/
-│   └── styles.css       # App styles
-├── js/
-│   └── script.js           # Task logic and storage
-└── README.md            # Project documentation
+## Example Code
 
-## Contributing
-1) Fork the repo
+```js
+function addOrUpdateTask() {
+  const title = titleInput.value.trim();
+  const date = dateInput.value;
+  const description = descriptionInput.value.trim();
 
-2) Create a new branch:
-git checkout -b feature/<your-branch-name>
+  const task = { title, date, description, id: `${title}-${Date.now()}` };
+  const existingIndex = taskData.findIndex((t) => t.id === currentTask.id);
 
-3) Commit your changes:
-git commit -m "Add awesome feature"
+  if (existingIndex !== -1) {
+    taskData[existingIndex] = { ...task, id: currentTask.id };
+  } else {
+    taskData.unshift(task);
+  }
 
-4) Push to the branch:
-git push -u origin feature/<your-branch-name>
+  localStorage.setItem("data", JSON.stringify(taskData));
+  updateTaskContainer();
+}
+```
 
-5) Open a Pull Request
+## How It Works
+
+Tasks are stored as an array of objects in `localStorage`. On page load, the stored data is parsed and rendered into the DOM. Adding a task creates a new object and prepends it to the array using `unshift`. Editing replaces the existing object at the found index. Deleting uses `splice` to remove the item by index.
+
+## Diagram
+
+```mermaid
+flowchart TD
+    A[Page loads] --> B[Read taskData from localStorage]
+    B --> C[Render all task cards to DOM]
+    C --> D[User adds or edits a task]
+    D --> E[Update taskData array]
+    E --> F[JSON.stringify and save to localStorage]
+    F --> G[Re-render task cards]
+    C --> H[User clicks delete]
+    H --> I[splice task from array]
+    I --> F
+```
+
+## Screenshots
+
+![Screenshot](./screenshot.png)
+
+## Run Locally
+
+```bash
+git clone https://github.com/sadykovIsmail/Java-script.git
+cd Java-script/11-todo-app
+open index.html
+```

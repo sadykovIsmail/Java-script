@@ -1,70 +1,94 @@
 # Music Instrument Filter
 
-A web app to browse and filter a list of musical instruments by category, making it easy to find exactly what you’re looking for.
+## Overview
+
+A web app that displays a catalog of musical instruments and allows the user to filter them by category using a dropdown selector. Filtered results are rendered as product cards showing each instrument's name and price.
+
+Live demo: [https://sadykovismail.github.io/Java-script/20-music-instrument-filter/](https://sadykovismail.github.io/Java-script/20-music-instrument-filter/)
 
 ## Features
 
-- **Category Filter**: Filter instruments by type (Strings, Percussion, Woodwind, Brass, Keyboard)  
-- **Search Bar**: Real-time search to find instruments by name  
-- **Instrument Cards**: Displays image, name, and brief description  
-- **Responsive Layout**: Adapts seamlessly from mobile to desktop  
-- **No External Libraries**: Built with plain HTML, CSS, and JavaScript  
+- Displays all instruments on page load
+- Filter instruments by category: woodwinds, brass, or percussion
+- Product cards generated dynamically from a data array
+- Instant re-render when the filter selection changes
 
-## Demo
+## Concepts Practiced
 
-Open `index.html` in your browser or view the live demo:  
-<https://sadykovismail.github.io/Java-script/20-music-instrument-filter>
-
-![Screenshot of the Music Instrument Filter app](./screenshot.png)
-
-## Installation
-
-_No build tools or external dependencies required!_
-
-1. Clone this repository:  
-   ```bash
-   git clone https://github.com/sadykovIsmail/Java-script/tree/main/20-music-instrument-filter
-Open index.html in any modern web browser.
-
-## Usage
-- Use the Search input at the top to type any part of an instrument’s name.
-
-- Select one or more Category checkboxes to narrow results.
-
-- Instrument cards update instantly to match your criteria.
-
-- Click on a card to view more details (if implemented).
-
-- To clear filters, empty the search field and uncheck all categories.
+- Array of objects as the data source for the catalog
+- `Array.filter()` to subset data based on the selected category
+- Template literals with `Array.map()` to generate HTML card strings
+- `Array.join("")` to combine card strings into a single HTML block
+- `innerHTML` to inject the generated HTML into the DOM
+- `addEventListener` with the `change` event on a `<select>` element
 
 ## Tech Stack
-- HTML5 for markup
 
-- CSS3 (Flexbox & Grid) for styling and layout
+- JavaScript
+- HTML
+- CSS
 
-- Vanilla JavaScript (ES6+) for filtering logic and DOM updates
+## Project Structure
 
-## File Structure
+```
+20-music-instrument-filter/
+├── index.html
+├── script.js
+├── styles.css
+└── README.md
+```
 
-music-instrument-filter/
-├── index.html             # Main HTML page
-├── css/
-│   └── style.css         # App styles
-├── js/
-│   └── script.js             # Filter & search logic
-├
-└── README.md              # Project documentation
+## Example Code
 
-## Contributing
-1) Fork the repo
+```js
+function instrumentCards(category) {
+  const filtered =
+    category === "all"
+      ? instruments
+      : instruments.filter((inst) => inst.category === category);
 
-2) Create a new branch:
-git checkout -b feature/<your-branch-name>
+  container.innerHTML = filtered
+    .map(
+      ({ name, price }) =>
+        `<div class="instrument-card">
+           <h2>${name}</h2>
+           <p>$${price}</p>
+         </div>`
+    )
+    .join("");
+}
 
-3) Commit your changes:
-git commit -m "Add awesome feature"
+categorySelect.addEventListener("change", () =>
+  instrumentCards(categorySelect.value)
+);
+```
 
-4) Push to the branch:
-git push -u origin feature/<your-branch-name>
+## How It Works
 
-5) Open a Pull Request
+The instruments data array contains objects with `name`, `price`, and `category` fields. When the dropdown changes, `instrumentCards` filters the array to the selected category (or returns all items when `"all"` is selected). The filtered array is mapped to card HTML strings, joined, and assigned to `innerHTML`.
+
+## Diagram
+
+```mermaid
+flowchart TD
+    A[Page loads] --> B[Render all instrument cards]
+    B --> C[User changes category dropdown]
+    C --> D{Category is all?}
+    D -- Yes --> E[Use full instruments array]
+    D -- No --> F[Array.filter by category]
+    E --> G[Map to HTML card strings]
+    F --> G
+    G --> H[Join and assign to innerHTML]
+```
+
+## Screenshots
+
+![Screenshot](./screenshot.png)
+
+## Run Locally
+
+```bash
+git clone https://github.com/sadykovIsmail/Java-script.git
+cd Java-script/20-music-instrument-filter
+open index.html
+```

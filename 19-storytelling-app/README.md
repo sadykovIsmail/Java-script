@@ -1,70 +1,88 @@
 # Storytelling App
 
-An interactive web app for presenting choose‐your‐own‐adventure style stories. Guide your users through narrative slides, let them make decisions, and save their progress as they explore every branch.
+## Overview
+
+A simple interactive story viewer that displays different story text depending on which genre the user selects. Each genre has its own narrative stored in a JavaScript object, and the selected story is rendered to the page with a colour-coded border for visual distinction.
+
+Live demo: [https://sadykovismail.github.io/Java-script/19-storytelling-app/](https://sadykovismail.github.io/Java-script/19-storytelling-app/)
 
 ## Features
 
-- **Story Slides**: Displays story content (text & optional images) slide by slide  
-- **Branching Choices**: Offer 2+ decision buttons per slide to branch the narrative  
-- **Navigation Controls**: “Next,” “Back,” and choice buttons to move through the story  
-- **Progress Saving**: Saves current slide/branch in `localStorage`, so users can return where they left off  
-- **Dynamic Content**: Load story data from a JSON file for easy updates & new chapters  
-- **Responsive Design**: Works on desktop, tablet, and mobile screens  
+- Three genre buttons: scary, funny, and adventure
+- Each genre maps to a unique story text stored in an object
+- Selected story displayed in the content area with a matching border colour
+- Clean, minimal interface with no external dependencies
 
-## Demo
+## Concepts Practiced
 
-Open `index.html` in your browser or view the live demo:  
-<https://sadykovismail.github.io/Java-script/19-storytelling-app/>
-
-![Screenshot of the Storytelling App](./screenshot.png)
-
-## Installation
-
-_No build tools or external dependencies required!_
-
-1. Clone this repository:  
-   ```bash
-   git clone https://github.com/sadykovIsmail/Java-script/tree/main/19-storytelling-app
-Open index.html in any modern web browser.
-
-## Usage
-- On page load, the first slide of the story appears.
-
-- Read the story text and view any accompanying images.
-
-- Click a choice button to follow a narrative branch, or use Next/Back if available.
-
-- Your current position is auto‐saved; refresh or revisit later to continue.
-
-- To restart, click Restart Story or clear browser storage.
+- Object literals as a data store for keyed content
+- Accessing object properties dynamically using bracket notation
+- Template literals for multi-line story text
+- DOM element styling: updating `borderColor` via `element.style`
+- `hasOwnProperty` check to guard against missing keys
+- Arrow function event listeners
 
 ## Tech Stack
-HTML5 for structure
 
-CSS3 for styling and responsive layout
+- JavaScript
+- HTML
+- CSS
 
-Vanilla JavaScript (ES6+) for loading story data, handling navigation & saving progress
+## Project Structure
 
-## File Structure
-storytelling-app/
-├── index.html             # Main HTML page
-├── css/
-│   └── style.css         # App styles
-├── js/
-│   ├── script.js             # Core navigation & storage 
-│
-└── README.md              # Project documentation
+```
+19-storytelling-app/
+├── index.html
+├── script.js
+├── styles.css
+└── README.md
+```
 
-## Contributing
-1) Fork the repo
+## Example Code
 
-2) Create a new branch:
-git checkout -b feature/<your-branch-name>
+```js
+const stories = {
+  scary: "It was a dark and stormy night...",
+  funny: "Three developers walk into a bar...",
+  adventure: "The map showed a path no one had taken before...",
+};
 
-3) Commit your changes:
-git commit -m "Add awesome feature"
+function displayStory(genre) {
+  if (stories.hasOwnProperty(genre)) {
+    storyContainer.textContent = stories[genre];
+    storyContainer.style.borderColor = genreColors[genre];
+  }
+}
 
-4) Push to the branch:
-git push -u origin feature/<your-branch-name>
+buttons.forEach((btn) =>
+  btn.addEventListener("click", () => displayStory(btn.dataset.genre))
+);
+```
 
-5) Open a Pull Request
+## How It Works
+
+Each button carries a `data-genre` attribute matching a key in the `stories` object. When clicked, `displayStory` retrieves the corresponding story text using bracket notation and updates both the text content and border colour of the display container.
+
+## Diagram
+
+```mermaid
+flowchart TD
+    A[User clicks a genre button] --> B[Read data-genre attribute from button]
+    B --> C[Look up story text in stories object]
+    C --> D{Key exists?}
+    D -- Yes --> E[Set storyContainer.textContent]
+    D -- No --> F[Do nothing]
+    E --> G[Set border colour for selected genre]
+```
+
+## Screenshots
+
+![Screenshot](./screenshot.png)
+
+## Run Locally
+
+```bash
+git clone https://github.com/sadykovIsmail/Java-script.git
+cd Java-script/19-storytelling-app
+open index.html
+```

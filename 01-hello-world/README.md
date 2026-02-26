@@ -1,38 +1,71 @@
-# Hello World 🌍
+# Hello World
 
-This is a simple "Hello World" project built using HTML and JavaScript. It's a great starting point for beginners learning how to link JS to a web page.
+## Overview
 
-##  Features
+A simple introductory project that displays a greeting in the browser. Clicking a button triggers a JavaScript function that updates the page content, demonstrating the fundamental connection between HTML, JavaScript logic, and DOM manipulation.
 
-- Displays "Hello, World!" in the browser
-- Click a button to show a greeting with JavaScript
-- Simple structure using HTML + JS
+## Features
 
-##  Project Structure
+- Displays a greeting message when a button is clicked
+- Shows how an external JavaScript file connects to an HTML page
+- Demonstrates the basic event listener pattern used in all browser JavaScript
 
-hello-world/
-│
+## Concepts Practiced
+
+- Basic HTML document structure
+- Linking an external JavaScript file with `<script src="...">`
+- Selecting a DOM element with `document.getElementById`
+- Responding to button clicks with `addEventListener`
+- Updating element content with `textContent`
+
+## Tech Stack
+
+- JavaScript
+- HTML
+
+## Project Structure
+
+```
+01-hello-world/
 ├── index.html
-└── script.js
+├── script.js
+└── README.md
+```
 
+## Example Code
 
-##  What I Learned
+```js
+const btn = document.getElementById("btn");
+const message = document.getElementById("message");
 
-- Basic HTML structure
-- Connecting external JavaScript to HTML
-- DOM manipulation and event handling
+btn.addEventListener("click", function () {
+  message.textContent = "Hello, World!";
+});
+```
 
-##  How to Run
+## How It Works
 
-1. Clone or download this repo.
-2. Open `index.html` in your browser.
-3. Click the button and see the magic!
+When the page loads, the button is rendered in the DOM. When the user clicks it, the registered event listener fires and sets the `textContent` of the target element. This demonstrates the core event-driven programming model that all browser JavaScript applications rely on.
 
-##  Preview
+## Diagram
 
-![screenshot](screenshot.png)
+```mermaid
+flowchart TD
+    A[Page loads] --> B[Button rendered in DOM]
+    B --> C[User clicks button]
+    C --> D[Event listener fires]
+    D --> E[textContent updated]
+    E --> F[Greeting appears on screen]
+```
 
-## 📄 License
+## Screenshots
 
-This project is open source and free to use.
+![Screenshot](./screenshot.png)
 
+## Run Locally
+
+```bash
+git clone https://github.com/sadykovIsmail/Java-script.git
+cd Java-script/01-hello-world
+open index.html
+```
